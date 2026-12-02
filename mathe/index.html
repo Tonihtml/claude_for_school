@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funktionsuntersuchungen LK 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, clear, a little bold
+   IDEA a German Karoheft page: squared paper, royal-blue fountain ink, red margin, highlighter for the rule you must know
+   PICTURE one annotated graph of x + 1/x that carries all four chapters: asymptote, pole, symmetry, rising/falling
+   COLOUR white paper, ink blue leads, textbook red supports, highlighter yellow marks rules
+   TYPE Lexend for headings, Source Sans 3 for text, STIX Two Text for formulas
+   LAYOUT title across the top, graph full width beneath; each topic: text left, live graph right, examples below; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11141b);--tint:light-dark(#f3f5fb,#161a24);--panel:light-dark(#ffffff,#1b2030);--ink:light-dark(#141824,#e9ecf3);--mut:light-dark(#596173,#a3aabb);--line:light-dark(#d6dbe8,#2d3446);--grid:light-dark(#e4e9f5,#242b3b);--blue:light-dark(#1f3fd1,#93a6ff);--red:light-dark(#cf2e2e,#ff7f75);--hl:light-dark(#fff27a,#4f4512);--hlink:light-dark(#141824,#fff6c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);text-wrap:balance}
+h3{font-size:20px;margin:28px 0 12px}
+h4{font-size:17px;font-weight:500}
+p{margin:0 0 12px}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tint{background:var(--tint)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--tint);outline:none}
+nav a b{color:var(--red);font-weight:700;margin-right:4px}
+.lead{font-size:19px;max-width:62ch;color:var(--mut)}
+.scope{display:inline-block;background:var(--hl);color:var(--hlink);padding:2px 8px;border-radius:4px;font-weight:600}
+.hero .fig{height:clamp(300px,40vw,460px);margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.chips a{display:block;text-decoration:none;color:var(--ink);padding:12px 14px;border-radius:12px;background:var(--tint);border:1px solid var(--line)}
+.chips a:hover{border-color:var(--blue)}
+.chips b{font-family:Lexend,sans-serif;color:var(--red);margin-right:6px}
+.chips span{display:block;color:var(--mut);font-size:15px}
+.fig{position:relative;height:330px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{height:220px}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.gr{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--ink);stroke-width:1.3;opacity:.75}
+.tk{fill:var(--mut);font-size:13px;font-family:"Source Sans 3",sans-serif}
+.lb{font-size:15px;font-weight:600;font-family:"Source Sans 3",sans-serif;fill:var(--ink)}
+.lb.b{fill:var(--blue)}.lb.r{fill:var(--red)}.lb.m{fill:var(--mut)}
+.cf{fill:none;stroke:var(--blue);stroke-width:2.8;stroke-linejoin:round}
+.cr{fill:none;stroke:var(--red);stroke-width:2.8;stroke-linejoin:round}
+.cg{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:8 6}
+.ca{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:8 6}
+.cv{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 5}
+.ct{stroke:var(--red);stroke-width:2}
+.cs{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 5;opacity:.7}
+.pf{fill:var(--blue);stroke:var(--panel);stroke-width:2}
+.pf.r{fill:var(--red)}
+.po{fill:var(--panel);stroke:var(--blue);stroke-width:2.5}
+.po.r{stroke:var(--red)}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.kap{font-family:Lexend,sans-serif;font-weight:700;color:var(--red);border:2px solid var(--red);border-radius:8px;padding:2px 10px;font-size:18px}
+.lk{font-family:Lexend,sans-serif;font-size:13px;font-weight:700;background:var(--blue);color:var(--bg);padding:2px 8px;border-radius:6px;vertical-align:middle}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.txt ol,.txt ul{padding-left:22px;margin:0 0 12px}
+.txt li{margin-bottom:6px}
+.rule{background:var(--hl);color:var(--hlink);border-radius:10px;padding:12px 16px;margin:14px 0}
+.rule p:last-child,.rule ul:last-child{margin-bottom:0}
+.info{border-left:4px solid var(--red);padding:4px 0 4px 14px;margin:14px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel .fig{margin:0 -4px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.ctl label{font-weight:600;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px/1.2 "Source Sans 3",sans-serif;min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 50%,transparent);outline-offset:2px}
+input[type=range]{flex:1 1 160px;accent-color:var(--blue);height:32px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.read div{background:var(--tint);border-radius:10px;padding:8px 12px}
+.read small{display:block;color:var(--mut);font-size:13px}
+.read b{font-family:"STIX Two Text",serif;font-size:19px;font-weight:400;white-space:nowrap}
+.verdict{margin-top:12px;padding:10px 14px;border-radius:10px;font-weight:600;background:var(--tint)}
+.verdict.ok{box-shadow:inset 4px 0 0 var(--blue)}
+.verdict.no{box-shadow:inset 4px 0 0 var(--red)}
+.term{font-family:"STIX Two Text",serif;font-size:20px;margin:0 0 10px}
+.m,.term,.sol .m{font-family:"STIX Two Text",serif}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em;font-size:.92em}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 .2em}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ex h4{margin-bottom:8px}
+.ex h4 small{font-family:"Source Sans 3",sans-serif;color:var(--mut);font-size:14px;font-weight:600;margin-left:6px}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px;display:flex;align-items:center}
+.sol{border-top:1px dashed var(--line);margin-top:8px;padding-top:10px}
+.sol ol,.sol ul{padding-left:20px;margin:0 0 8px}
+.sol li{margin-bottom:4px}
+.ans{background:var(--hl);color:var(--hlink);padding:1px 6px;border-radius:4px;font-weight:600}
+pre.div{font:15px/1.45 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;background:var(--tint);border-radius:10px;padding:12px 14px;margin:0 0 10px;overflow-x:auto;min-height:190px}
+pre.div .new{color:var(--blue);font-weight:700}
+.note{color:var(--mut);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-family:Lexend,sans-serif;font-weight:500;font-size:14px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--blue);font-weight:700}.dn{color:var(--red);font-weight:700}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.cases div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px}
+.cases div.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--panel))}
+.cases b{display:block;font-family:Lexend,sans-serif;font-weight:500}
+.stack2 .fig{height:250px}
+.cheat td:first-child{font-family:Lexend,sans-serif;font-size:15px;white-space:nowrap}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+@media(max-width:600px){body{font-size:16px}.fig{height:290px}table{font-size:14px}th,td{padding:6px 4px}.cheat td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;display:flex;gap:10px;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut);min-width:7.5em;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.ex .given{font-family:"STIX Two Text",serif;font-size:19px;background:var(--tint);border-radius:8px;padding:6px 12px;margin:0 0 10px}
+.ex .task{margin:0 0 10px}
+.ex ol.parts{list-style:none;padding:0;margin:0 0 4px;display:grid;gap:6px}
+.ex ol.parts li{display:flex;gap:10px;align-items:center;font-family:"STIX Two Text",serif;font-size:19px;padding:5px 12px;background:var(--tint);border-radius:8px;line-height:1.5}
+.ex ol.parts li.pt{font-family:"Source Sans 3",sans-serif;font-size:17px}
+.ex ol.parts li b{font-family:Lexend,sans-serif;font-size:14px;font-weight:700;color:var(--red);min-width:1.9em;flex:none}
+.ex details.tip summary{color:var(--mut)}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.srow:first-child{padding-top:0}.srow:last-child{border-bottom:0}
+.srow.nolab{grid-template-columns:minmax(0,1fr)}
+.slab{font-family:Lexend,sans-serif;font-size:14px;font-weight:700;color:var(--red);padding-top:3px;white-space:nowrap}
+.st{margin-bottom:3px}
+.res{margin-top:4px}
+.pw{display:inline-grid;grid-template-columns:auto auto;column-gap:16px;row-gap:1px;vertical-align:middle;border-left:2px solid currentColor;border-radius:9px 0 0 9px;padding:2px 0 2px 10px;margin-left:2px;line-height:1.35}
+.pw>span:nth-child(2n){color:var(--mut);font-size:.9em}
+
+/* ---------- Videos (ergänzt) ---------- */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.vcard{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .15s}
+.vcard:hover{border-color:var(--blue);transform:translateY(-2px)}
+.vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b1124}
+.vcard div{padding:10px 14px 12px}
+.vcard small{display:block;font-family:Lexend,sans-serif;font-weight:700;font-size:13px;color:var(--red)}
+.vcard b{font-family:Lexend,sans-serif;font-weight:500;font-size:17px}
+.vcard .seen{position:absolute;top:10px;right:10px;background:#2f9e5a;color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:none}
+.vcard.done .seen{display:block}
+.vprog{margin:6px 0 0;color:var(--mut);font-size:15px}
+.vblock{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,34px);align-items:start;margin:0 0 30px;padding:clamp(14px,2vw,20px);background:var(--panel);border:1px solid var(--line);border-radius:16px}
+@media(max-width:900px){.vblock{grid-template-columns:minmax(0,1fr)}}
+.vplayer video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0b1124}
+.vchaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.vchaps button{min-height:32px;padding:4px 10px;font-size:13.5px;font-weight:600;border-radius:999px;background:var(--tint)}
+.vchaps button time{color:var(--blue);font-weight:700;margin-right:5px;font-variant-numeric:tabular-nums}
+.vchaps button.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.vlabel{font-family:Lexend,sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.vsum h4{margin-bottom:8px}
+.vsum p{margin-bottom:10px}
+.vsum ul{margin:0 0 12px;padding-left:20px}
+.vsum li{margin-bottom:4px}
+.vseen{font-size:14px;min-height:36px}
+.vseen[aria-pressed=true]{background:#2f9e5a;border-color:#2f9e5a;color:#fff}
+
+.by-claude{display:inline-block;font-family:"Source Sans 3",sans-serif;font-size:12.5px;font-weight:700;color:#8a5a12;background:#fbe8c6;border:1px solid #e9c98d;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:middle}
+:root[data-theme=dark] .by-claude{color:#f6d79a;background:#3a2c12;border-color:#6b5222}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .by-claude{color:#f6d79a;background:#3a2c12;border-color:#6b5222}}
+.src-tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--mut);margin-left:6px}
+.tr-done{margin-top:10px;font-size:14px;min-height:34px}
+.tr-done[aria-pressed=true]{background:#2f9e5a;border-color:#2f9e5a;color:#fff}
+.ex.tr-hide{display:none}
+.claude-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--mut)}
+.backlink{font-weight:700}
+</style>
+</head>
+<body>
+<nav aria-label="Themen"><div class="scroll">
+<a href="../index.html" class="backlink">← Übersicht</a>
+<a href="#videos"><b>▶</b>Videos</a>
+<a href="#unendlich"><b>2.1</b>Verhalten im Unendlichen</a>
+<a href="#asymptoten">Waagerechte Asymptoten</a>
+<a href="#schraeg">Schräge Asymptoten</a>
+<a href="#stelle"><b>2.2</b>Grenzwert an einer Stelle</a>
+<a href="#saetze">Grenzwertsätze</a>
+<a href="#stetig">Stetigkeit</a>
+<a href="#diff">Differenzierbarkeit</a>
+<a href="#symmetrie"><b>2.3</b>Symmetrie</a>
+<a href="#monotonie"><b>2.4</b>Monotonie</a>
+<a href="#training"><b>✎</b>Klausurtraining</a>
+<a href="#spick">Spickzettel</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+<h1>Funktions&shy;untersuchungen</h1>
+<p class="lead" style="margin-top:12px">Lernseite für die Klausur im LK 11. Stoff: <span class="scope">2.1 bis 2.4, bis zum Monotoniesatz</span>. Zu jedem Thema: ein <b>Erklärvideo</b>, worum es geht, wie man vorgeht, ein Graph zum Ausprobieren und Beispiele mit Lösungen aus Buch und Übungsblatt.</p>
+<div class="fig" id="heroFig" role="img" aria-label="Graph von f(x) = x + 1/x mit schräger Asymptote y = x, Polstelle bei x = 0, Punktsymmetrie zum Ursprung, steigenden und fallenden Abschnitten"><svg></svg></div>
+<p class="note" style="margin-top:8px">Ein Graph, alle vier Kapitel: f(x) = x + <span class="m">[[1//x]]</span></p>
+<p class="claude-note"><span class="by-claude">mit Claude erstellt</span> Texte, Videos und Zusatzaufgaben wurden mit Claude (KI von Anthropic) erstellt. Fehler sind möglich – im Zweifel mit Buch und Unterricht abgleichen.</p>
+<div class="chips">
+<a href="#asymptoten"><b>2.1</b>Asymptote y = x<span>Was passiert für x → ±∞?</span></a>
+<a href="#stelle"><b>2.2</b>Polstelle bei x = 0<span>Was passiert in der Nähe einer Lücke?</span></a>
+<a href="#symmetrie"><b>2.3</b>Punktsymmetrie<span>P und P′ liegen gespiegelt am Ursprung</span></a>
+<a href="#monotonie"><b>2.4</b>steigend / fallend<span>Blau steigt, rot fällt</span></a>
+</div>
+</div></header>
+
+<!-- ========== Videos ========== -->
+<section class="band tint" id="videos"><div class="wrap">
+<div class="head"><span class="kap">▶</span><h2>Die 9 Erklärvideos</h2></div>
+<p class="lead">Zu jedem Thema ein Video von 2 bis 3 Minuten, zusammen rund 22 Minuten. Jedes Video steht auch direkt im passenden Kapitel, mit Kapitelsprüngen und Kurzfassung.</p>
+<p class="vprog" id="vprog">0 von 9 Videos angesehen</p>
+<div class="vgrid"><a class="vcard" href="#vid-1" data-v="1"><span class="seen">✓ gesehen</span><img src="img/poster1.jpg" alt="" loading="lazy"><div><small>Teil 1 · 2:52</small><b>Verhalten im Unendlichen</b></div></a><a class="vcard" href="#vid-2" data-v="2"><span class="seen">✓ gesehen</span><img src="img/poster2.jpg" alt="" loading="lazy"><div><small>Teil 2 · 2:49</small><b>Waagerechte Asymptoten</b></div></a><a class="vcard" href="#vid-3" data-v="3"><span class="seen">✓ gesehen</span><img src="img/poster3.jpg" alt="" loading="lazy"><div><small>Teil 3 · 2:36</small><b>Schräge Asymptoten</b></div></a><a class="vcard" href="#vid-4" data-v="4"><span class="seen">✓ gesehen</span><img src="img/poster4.jpg" alt="" loading="lazy"><div><small>Teil 4 · 2:42</small><b>Grenzwert an einer Stelle</b></div></a><a class="vcard" href="#vid-5" data-v="5"><span class="seen">✓ gesehen</span><img src="img/poster5.jpg" alt="" loading="lazy"><div><small>Teil 5 · 2:18</small><b>Grenzwertsätze</b></div></a><a class="vcard" href="#vid-6" data-v="6"><span class="seen">✓ gesehen</span><img src="img/poster6.jpg" alt="" loading="lazy"><div><small>Teil 6 · 2:09</small><b>Stetigkeit</b></div></a><a class="vcard" href="#vid-7" data-v="7"><span class="seen">✓ gesehen</span><img src="img/poster7.jpg" alt="" loading="lazy"><div><small>Teil 7 · 2:15</small><b>Differenzierbarkeit</b></div></a><a class="vcard" href="#vid-8" data-v="8"><span class="seen">✓ gesehen</span><img src="img/poster8.jpg" alt="" loading="lazy"><div><small>Teil 8 · 2:11</small><b>Symmetrie</b></div></a><a class="vcard" href="#vid-9" data-v="9"><span class="seen">✓ gesehen</span><img src="img/poster9.jpg" alt="" loading="lazy"><div><small>Teil 9 · 2:16</small><b>Monotonie</b></div></a></div>
+</div></section>
+
+<!-- ========== 2.1 Unendlich ========== -->
+<section class="band tint" id="unendlich"><div class="wrap">
+<div class="head"><span class="kap">2.1</span><h2>Verhalten im Unendlichen und Globalverlauf</h2></div>
+<div class="vblock" id="vid-1" data-v="1">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster1.jpg"><source src="videos/Teil_1_unendlich.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="7.3"><time>0:07</time>Rauszoomen</button><button type="button" data-t="42.2"><time>0:42</time>Drei Möglichkeiten</button><button type="button" data-t="62.1"><time>1:02</time>Ausklammern</button><button type="button" data-t="90.4"><time>1:30</time>Die Abkürzung</button><button type="button" data-t="116.3"><time>1:56</time>Beispiel</button><button type="button" data-t="145.7"><time>2:26</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 1 · 2:52</div><h4>Kurz zusammengefasst</h4><p>Für x → ±∞ untersuchst du den <b>Globalverlauf</b>. Begründet wird durch Ausklammern der höchsten Potenz; bei ganzrationalen Funktionen entscheidet allein <b>aₙxⁿ</b>: das Vorzeichen von aₙ und ob n gerade oder ungerade ist.</p><ul><li>n gerade: beide Enden zeigen in dieselbe Richtung</li><li>n ungerade: die Enden zeigen in entgegengesetzte Richtungen</li><li>nicht der größte Koeffizient zählt, sondern der höchste Exponent</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Du untersuchst, was mit den Funktionswerten f(x) passiert, wenn x unbegrenzt größer wird (x → +∞) oder unbegrenzt kleiner (x → −∞). Es gibt drei Möglichkeiten:</p>
+<ul>
+<li>f(x) → +∞ oder f(x) → −∞ (wächst über alle Grenzen),</li>
+<li>f(x) nähert sich einer Zahl g: <span class="m">lim<sub>x→∞</sub> f(x) = g</span> (dann gibt es eine Asymptote, nächster Abschnitt),</li>
+<li>gar kein Grenzwert, z. B. x · sin(x) schwingt immer stärker.</li>
+</ul>
+<h4>So gehst du vor (ganzrationale Funktionen)</h4>
+<ol>
+<li>Die Potenz mit dem größten Exponenten ausklammern: <span class="m">x³ − 2x² = x³ · (1 − [[2//x]])</span>.</li>
+<li>Faktoren einzeln betrachten: <span class="m">[[2//x]] → 0</span>, also Klammer → 1; <span class="m">x³ → ±∞</span>.</li>
+<li>Produkt zusammensetzen: x → +∞ ⇒ f(x) → +∞; x → −∞ ⇒ f(x) → −∞.</li>
+</ol>
+<div class="rule"><p><b>Abkürzung:</b> Bei ganzrationalen Funktionen bestimmt allein der Summand <span class="m">aₙxⁿ</span> den Globalverlauf. Es zählen nur das <b>Vorzeichen von aₙ</b> und ob <b>n gerade oder ungerade</b> ist.</p></div>
+</div>
+<div class="panel">
+<div class="term" id="w1term"></div>
+<div class="ctl"><label for="w1a">aₙ =</label><input type="range" id="w1a" min="-3" max="3" step="0.5" value="1"><b id="w1av" class="m" style="width:3ch"></b></div>
+<div class="ctl"><label>Grad n</label><div class="seg" id="w1n"></div></div>
+<div class="ctl"><label for="w1z">Zoom raus</label><input type="range" id="w1z" min="0" max="100" value="10"></div>
+<div class="fig" id="w1fig"><svg></svg></div>
+<p class="note">Blau: f. Rot gestrichelt: nur aₙxⁿ. Zoom raus: Die beiden Graphen werden ununterscheidbar.</p>
+<div class="cases" id="w1cases"></div>
+</div>
+</div>
+
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Ausklammern <small>Buch S. 64</small></h4>
+<p class="given">f(x) = x³ − 2x²</p>
+<p class="task">Wohin geht f(x) für x → +∞ und für x → −∞?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Klammere die höchste Potenz x³ aus.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f(x) = x³ · (1 − [[2//x]])</div><div class="st">[[2//x]] → 0, also geht die Klammer gegen 1.</div></div></div><div class="srow"><span class="slab">x → +∞</span><div><div class="st">x³ → +∞</div><div class="res">⇒ <span class="ans">f(x) → +∞</span></div></div></div><div class="srow"><span class="slab">x → −∞</span><div><div class="st">x³ → −∞</div><div class="res">⇒ <span class="ans">f(x) → −∞</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Globalverlauf ablesen <small>Buch S. 69, A11</small></h4>
+<p class="task">Wohin geht f(x) links (x → −∞) und rechts (x → +∞)?</p>
+<ol class="parts">
+<li class=""><b>f</b><span>f(x) = −3x⁵ + 12x³ − 8</span></li>
+<li class=""><b>g</b><span>g(x) = ½x⁴ − 28x³ + 6x² − 34</span></li>
+<li class=""><b>h</b><span>h(x) = 4x³ + 2x² − 7x + 12</span></li>
+<li class=""><b>i</b><span>i(x) = −2x⁴ + x³ + 21x² + 45x + 205</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Schau nur auf den Summanden mit dem höchsten Exponenten: Ist die Zahl davor positiv oder negativ? Ist der Exponent gerade oder ungerade?</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">f</span><div><div class="st">−3x⁵: negativ, 5 ungerade</div><div class="res">⇒ <span class="ans">links +∞, rechts −∞</span></div></div></div><div class="srow"><span class="slab">g</span><div><div class="st">½x⁴: positiv, 4 gerade</div><div class="res">⇒ <span class="ans">links +∞, rechts +∞</span></div></div></div><div class="srow"><span class="slab">h</span><div><div class="st">4x³: positiv, 3 ungerade</div><div class="res">⇒ <span class="ans">links −∞, rechts +∞</span></div></div></div><div class="srow"><span class="slab">i</span><div><div class="st">−2x⁴: negativ, 4 gerade</div><div class="res">⇒ <span class="ans">links −∞, rechts −∞</span></div></div></div><p class="note">Die anderen Summanden zählen nicht – auch nicht −28x³ mit der großen Zahl.</p></div></details></article>
+
+<article class="ex"><h4>Jannis und Lia <small>Buch S. 68, A10</small></h4>
+<p class="given">f(x) = −½x³ + 2x² + x</p>
+<p class="task">Jannis klammert aus: f(x) = x³ · (−0,5 + [[2//x]] + [[1//x²]]). Lia sagt: „Es reicht, −½x³ anzuschauen.“ Wer hat recht?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">[[2//x]] und [[1//x²]] gehen gegen 0.</div><div class="st">Übrig bleibt x³ · (−0,5) = −½x³ – genau Lias Summand.</div><div class="res">⇒ <span class="ans">Beide haben recht.</span></div></div></div><div class="srow"><span class="slab">x → +∞</span><div><div class="st">−½ · (sehr groß)</div><div class="res">⇒ <span class="ans">f(x) → −∞</span></div></div></div><div class="srow"><span class="slab">x → −∞</span><div><div class="st">−½ · (sehr negativ)</div><div class="res">⇒ <span class="ans">f(x) → +∞</span></div></div></div><p class="note">Lia nimmt die Abkürzung, Jannis liefert die Begründung dafür.</p></div></details></article>
+
+<article class="ex"><h4>Ganzrational? <small>Buch S. 70, A16</small></h4>
+<p class="given">f(x) = (0,5x − 8)⁴</p>
+<ol class="parts">
+<li class="pt"><b>a)</b><span>Ist f ganzrational?</span></li>
+<li class="pt"><b>b)</b><span>Wie entsteht der Graph aus y = x⁴?</span></li>
+<li class="pt"><b>c)</b><span>Wohin geht f(x) für x → ±∞?</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">Ausmultipliziert entsteht ein Polynom vom Grad 4.</div><div class="res">⇒ <span class="ans">ja</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">(0,5x − 8)⁴ = (0,5 · (x − 16))⁴ = 0,0625 · (x − 16)⁴</div><div class="res">⇒ <span class="ans">y = x⁴ mit Faktor 0,0625 gestaucht und 16 nach rechts verschoben</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">Zahl vorne 0,0625 &gt; 0, Grad 4 gerade</div><div class="res">⇒ <span class="ans">auf beiden Seiten f(x) → +∞</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Nicht ganzrational <small>Buch S. 66, A1</small></h4>
+<p class="task">Wohin geht f(x) für x → ±∞?</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = 3 − [[6//x]]</span></li>
+<li class=""><b>b)</b><span>f(x) = 2 − 0,3^x</span></li>
+<li class=""><b>c)</b><span>f(x) = x · sin(x)</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">[[6//x]] → 0 auf beiden Seiten</div><div class="res">⇒ <span class="ans">f(x) → 3 auf beiden Seiten</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">rechts: 0,3^x → 0, also f(x) → 2</div><div class="st">links: 0,3^x wird riesig, also f(x) → −∞</div><div class="res">⇒ <span class="ans">rechts 2, links −∞</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">sin(x) pendelt zwischen −1 und 1, x wird riesig.</div><div class="st">f(x) schwingt immer stärker hin und her.</div><div class="res">⇒ <span class="ans">kein Grenzwert</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Arne und Elisa <small>Buch S. 70, A14</small></h4>
+<p class="given">f(x) = ⅕x⁵ + x⁴  und  g(x) = ⅕x⁵</p>
+<p class="task">Arne: „Für große x unterscheiden sich f(x) und g(x) immer weniger.“ Elisa: „[[f(x)//g(x)]] geht gegen 1.“ Wer hat recht?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">Arne</span><div><div class="st">Abstand: f(x) − g(x) = x⁴ → ∞</div><div class="res">⇒ <span class="ans">falsch</span></div></div></div><div class="srow"><span class="slab">Elisa</span><div><div class="st">[[f(x)//g(x)]] = [[⅕x⁵ + x⁴//⅕x⁵]] = 1 + [[5//x]] → 1</div><div class="res">⇒ <span class="ans">richtig</span></div></div></div><p class="note">Gleicher Globalverlauf heißt nicht gleiche Werte.</p></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== Waagerechte Asymptoten ========== -->
+<section class="band" id="asymptoten"><div class="wrap">
+<div class="head"><span class="kap">2.1</span><h2>Waagerechte Asymptoten</h2></div>
+<div class="vblock" id="vid-2" data-v="2">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster2.jpg"><source src="videos/Teil_2_asymptoten.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="6.3"><time>0:06</time>Die Idee</button><button type="button" data-t="19.3"><time>0:19</time>Wertetabelle</button><button type="button" data-t="51.6"><time>0:52</time>Gradvergleich</button><button type="button" data-t="75.5"><time>1:15</time>Zwei Beispiele</button><button type="button" data-t="105.4"><time>1:45</time>Exponentialfunktionen</button><button type="button" data-t="122.0"><time>2:02</time>Anwendung</button><button type="button" data-t="147.5"><time>2:27</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 2 · 2:49</div><h4>Kurz zusammengefasst</h4><p>Nähert sich f(x) für x → ±∞ einer Zahl g, ist <b>y = g</b> die waagerechte Asymptote. Bei gebrochenrationalen Funktionen entscheidet der <b>Gradvergleich</b> von Zählergrad n und Nennergrad m.</p><ul><li>n < m ⇒ y = 0</li><li>n = m ⇒ y = aₙ/bₘ (Leitkoeffizienten teilen)</li><li>Exponentialfunktionen: Asymptote oft nur auf einer Seite</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Gilt <span class="m">lim<sub>x→±∞</sub> f(x) = g</span>, dann schmiegt sich der Graph immer enger an die Gerade y = g an, ohne dass der Abstand ganz 0 wird. Diese Gerade heißt <b>waagerechte Asymptote</b>.</p>
+<h4>So gehst du vor (gebrochenrational)</h4>
+<p>Vergleiche den Grad n des Zählers mit dem Grad m des Nenners:</p>
+<div class="rule"><ul>
+<li>n &lt; m ⇒ Asymptote <b>y = 0</b></li>
+<li>n = m ⇒ Asymptote <b>y = [[aₙ//bₘ]]</b> (Leitkoeffizienten teilen)</li>
+<li>n = m + 1 ⇒ <b>schräge</b> Asymptote (LK, nächster Abschnitt)</li>
+<li>n &gt; m + 1 ⇒ keine Asymptote</li></ul></div>
+<p><b>Begründung:</b> Höchste Nennerpotenz ausklammern und kürzen, z. B. <span class="m">[[2x² + 1//x²]] = 2 + [[1//x²]] → 2</span>.</p>
+<p><b>Exponentialfunktionen:</b> b^x → 0 für x → −∞ (wenn b &gt; 1) bzw. für x → +∞ (wenn 0 &lt; b &lt; 1). Die Asymptote gibt es dann nur auf einer Seite.</p>
+</div>
+<div class="panel">
+<div class="ctl seg" id="w2p"></div>
+<div class="term" id="w2term"></div>
+<div class="fig" id="w2fig"><svg></svg></div>
+<div class="ctl" style="margin-top:10px"><label for="w2x">x =</label><input type="range" id="w2x" min="0" max="8" value="3"><b id="w2xv" class="m"></b></div>
+<div class="read" id="w2read"></div>
+<div class="verdict ok" id="w2v"></div>
+</div>
+</div>
+
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Asymptoten angeben <small>Buch S. 66, A4</small></h4>
+<p class="task">Gib die waagerechte Asymptote an.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = [[x² + 2//5x⁴ − 1]]</span></li>
+<li class=""><b>b)</b><span>f(x) = [[5x² + 3x + 1//4 − 2x²]]</span></li>
+<li class=""><b>c)</b><span>f(x) = [[5//3x³ − 4x]]</span></li>
+<li class=""><b>d)</b><span>f(x) = [[3 − x³//x³ + 1]]</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Vergleiche den Zählergrad n mit dem Nennergrad m.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">n = 2, m = 4, also n &lt; m</div><div class="res">⇒ <span class="ans">y = 0</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">n = m = 2</div><div class="st">Zahlen vor x²: oben 5, unten −2 (nicht 4!)</div><div class="st">y = [[5//−2]]</div><div class="res">⇒ <span class="ans">y = −2,5</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">n = 0, m = 3, also n &lt; m</div><div class="res">⇒ <span class="ans">y = 0</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">n = m = 3</div><div class="st">Zahlen vor x³: oben −1, unten 1</div><div class="res">⇒ <span class="ans">y = −1</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Exponentialfunktionen <small>Buch S. 70, A15</small></h4>
+<p class="task">Wohin geht f(x) links und rechts? Gib die Asymptote an.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = 2^x − 4</span></li>
+<li class=""><b>b)</b><span>f(x) = 0,5^x − 2</span></li>
+<li class=""><b>c)</b><span>f(x) = 5 − 1,5^x</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>2^x geht links gegen 0, 0,5^x geht rechts gegen 0.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">links: 2^x → 0, also f(x) → −4</div><div class="st">rechts: f(x) → +∞</div><div class="res">⇒ <span class="ans">Asymptote y = −4 (nur links)</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">rechts: 0,5^x → 0, also f(x) → −2</div><div class="st">links: f(x) → +∞</div><div class="res">⇒ <span class="ans">Asymptote y = −2 (nur rechts)</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">links: 1,5^x → 0, also f(x) → 5</div><div class="st">rechts: f(x) → −∞</div><div class="res">⇒ <span class="ans">Asymptote y = 5 (nur links)</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Selbst Funktionen bauen <small>Buch S. 66, A2</small></h4>
+<p class="task">Gib eine Funktion mit dieser waagerechten Asymptote an.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>y = 1</span></li>
+<li class=""><b>b)</b><span>y = −1</span></li>
+<li class=""><b>c)</b><span>y = 0</span></li>
+<li class=""><b>d)</b><span>y = k</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Trick: Zahl + etwas, das gegen 0 geht, z. B. [[1//x]].</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="res">⇒ <span class="ans">1 + [[1//x]]  oder  [[x//x + 1]]</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="res">⇒ <span class="ans">−1 + [[1//x²]]  oder  [[−x²//x² + 1]]</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="res">⇒ <span class="ans">[[1//x]]  oder  [[3x//x² + 4]]</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="res">⇒ <span class="ans">k + [[1//x²]]  oder  [[kx//x − 2]]</span></div></div></div><p class="note">Es gibt viele richtige Antworten.</p></div></details></article>
+
+<article class="ex"><h4>Bedrohte Tierart <small>Buch S. 71, A20</small></h4>
+<p class="given">f(t) = 100 · (3 − 2,96 · 0,98^t)   (t in Jahren)</p>
+<ol class="parts">
+<li class="pt"><b>a)</b><span>Wie viele Tiere wurden zu Beginn (t = 0) ausgesetzt?</span></li>
+<li class="pt"><b>b)</b><span>Wie viele Tiere passen höchstens ins Reservat?</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">f(0) = 100 · (3 − 2,96) = 100 · 0,04</div><div class="res">⇒ <span class="ans">4 Tiere</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">t → ∞: 0,98^t → 0</div><div class="st">f(t) → 100 · 3</div><div class="res">⇒ <span class="ans">300 Tiere (Asymptote y = 300)</span></div></div></div><p class="note">Zusatz: Pro Jahr kommen f(t + 1) − f(t) = 5,92 · 0,98^t Tiere dazu. Nach etwa 8 Jahren sind das weniger als 5.</p></div></details></article>
+
+<article class="ex"><h4>Hopfenpflanze <small>Buch S. 71, A21</small></h4>
+<p class="given">h(t) = [[3//0,5 + 5,5 · e^(−0,36t)]]   (h in m, t in Wochen)</p>
+<ol class="parts">
+<li class="pt"><b>a)</b><span>Wie hoch ist die Pflanze am Anfang?</span></li>
+<li class="pt"><b>b)</b><span>Wie hoch wird sie höchstens?</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">h(0) = [[3//0,5 + 5,5]] = [[3//6]]</div><div class="res">⇒ <span class="ans">0,5 m</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">t → ∞: e^(−0,36t) → 0</div><div class="st">h(t) → [[3//0,5]]</div><div class="res">⇒ <span class="ans">6 m (wird nie ganz erreicht)</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Gradvergleich verstehen <small>Buch S. 66, A3</small></h4>
+<p class="task">Was haben f₁ und f₂ gemeinsam? Was haben g₁ und g₂ gemeinsam?</p>
+<ol class="parts">
+<li class=""><b>f₁</b><span>f₁(x) = [[3x² − 1//2x³ + 2]]</span></li>
+<li class=""><b>f₂</b><span>f₂(x) = [[3x//x² + 1]]</span></li>
+<li class=""><b>g₁</b><span>g₁(x) = [[3x² − 1//2x² − 3]]</span></li>
+<li class=""><b>g₂</b><span>g₂(x) = [[4x³//2x³ + x]]</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">f₁, f₂</span><div><div class="st">Zählergrad kleiner als Nennergrad</div><div class="res">⇒ <span class="ans">beide → 0, Asymptote y = 0</span></div></div></div><div class="srow"><span class="slab">g₁, g₂</span><div><div class="st">Zählergrad = Nennergrad</div><div class="st">g₁ → [[3//2]],  g₂ → [[4//2]] = 2</div><div class="res">⇒ <span class="ans">Asymptote y = [[aₙ//bₘ]]</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== Schräge Asymptoten ========== -->
+<section class="band tint" id="schraeg"><div class="wrap">
+<div class="head"><span class="kap">2.1</span><h2>Schräge Asymptoten und Polynomdivision</h2><span class="lk">LK</span></div>
+<div class="vblock" id="vid-3" data-v="3">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster3.jpg"><source src="videos/Teil_3_schraeg.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="7.1"><time>0:07</time>Wann schräg?</button><button type="button" data-t="30.2"><time>0:30</time>Polynomdivision</button><button type="button" data-t="68.6"><time>1:09</time>Deutung</button><button type="button" data-t="93.2"><time>1:33</time>Funktionenschar</button><button type="button" data-t="113.5"><time>1:54</time>Typischer Fehler</button><button type="button" data-t="134.9"><time>2:15</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 3 · 2:36</div><h4>Kurz zusammengefasst</h4><p>Ist der Zählergrad um 1 größer als der Nennergrad, gibt es eine <b>schräge Asymptote</b>. Die <b>Polynomdivision</b> zerlegt f in einen ganzrationalen Teil und einen Restbruch – der ganzrationale Teil ist die Asymptote.</p><ul><li>höchste Potenzen teilen, zurückrechnen, abziehen</li><li>Restbruch → 0; sein Vorzeichen zeigt oberhalb/unterhalb</li><li>vor dem Dividieren nach Potenzen sortieren</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Ist der Zählergrad genau um 1 größer als der Nennergrad (n = m + 1), nähert sich der Graph für x → ±∞ einer schrägen Geraden <span class="m">y = [[aₙ//bₘ]] · x + c</span>.</p>
+<h4>So gehst du vor</h4>
+<ol>
+<li>Zähler durch Nenner teilen (<b>Polynomdivision</b>), Schritt für Schritt immer die höchsten Potenzen.</li>
+<li>Ergebnis: ganzrationaler Teil + Rest-Bruch.</li>
+<li>Der Rest-Bruch geht gegen 0 ⇒ <b>der ganzrationale Teil ist die Asymptote</b>.</li>
+<li>Vorzeichen des Rest-Bruchs: positiv ⇒ Graph liegt oberhalb, negativ ⇒ unterhalb.</li>
+</ol>
+<div class="rule"><p class="m">[[6x² + 5x//3x + 4]] = 2x − 1 + [[4//3x + 4]] ⇒ Asymptote y = 2x − 1</p></div>
+<p class="note">Am Rechner: propFrac() oder expand().</p>
+</div>
+<div class="panel">
+<div class="ctl seg" id="w3p"></div>
+<pre class="div" id="w3pre"></pre>
+<p id="w3note" class="mx" style="min-height:52px"></p>
+<div class="ctl"><button id="w3back">Zurück</button><button id="w3next">Nächster Schritt</button><span class="note" id="w3step"></span></div>
+<div class="ctl" id="w3arow"><label for="w3a">a =</label><input type="range" id="w3a" min="-4" max="4" step="1" value="2"><b id="w3av" class="m"></b></div>
+<div class="fig" id="w3fig"><svg></svg></div>
+</div>
+</div>
+
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Schräge Asymptoten ermitteln <small>Buch S. 67, A6</small></h4>
+<p class="task">Bestimme die schräge Asymptote.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = [[x² + x//x − 1]]</span></li>
+<li class=""><b>b)</b><span>f(x) = [[x³ + 2x² + 2//2x²]]</span></li>
+<li class=""><b>c)</b><span>f(x) = [[1 − 2x²//x + 1]]</span></li>
+<li class=""><b>d)</b><span>f(x) = [[2x² − ax//x − a]]</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Polynomdivision. Der ganzrationale Teil ist die Asymptote. Bei c) erst sortieren: −2x² + 1.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">(x² + x) : (x − 1) = x + 2, Rest 2</div><div class="res">⇒ <span class="ans">y = x + 2</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">Jeden Summanden durch 2x² teilen: ½x + 1 + [[1//x²]]</div><div class="res">⇒ <span class="ans">y = ½x + 1</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">(−2x² + 1) : (x + 1) = −2x + 2, Rest −1</div><div class="res">⇒ <span class="ans">y = −2x + 2</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">(2x² − ax) : (x − a) = 2x + a, Rest a²</div><div class="res">⇒ <span class="ans">y = 2x + a</span></div></div></div><p class="note">Probe c): (x + 1)(−2x + 2) − 1 = −2x² + 2 − 1 = 1 − 2x² ✓</p></div></details></article>
+
+<article class="ex"><h4>Lage zur Asymptote <small>Buch S. 67, A5</small></h4>
+<p class="task">Bestimme die Asymptote. Liegt der Graph oberhalb oder unterhalb?</p>
+<ol class="parts">
+<li class=""><b>h₁</b><span>h₁(x) = [[x² − 1//x + 2]]</span></li>
+<li class=""><b>h₂</b><span>h₂(x) = [[2x³ + 1//x²]]</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Nach der Division entscheidet das Vorzeichen des Rest-Bruchs: positiv = oberhalb, negativ = unterhalb.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">h₁</span><div><div class="st">h₁(x) = x − 2 + [[3//x + 2]]</div><div class="st">rechts ist der Rest-Bruch positiv, links negativ</div><div class="res">⇒ <span class="ans">Asymptote y = x − 2<br>rechts oberhalb, links unterhalb</span></div></div></div><div class="srow"><span class="slab">h₂</span><div><div class="st">h₂(x) = 2x + [[1//x²]]</div><div class="st">[[1//x²]] ist immer positiv</div><div class="res">⇒ <span class="ans">Asymptote y = 2x, immer oberhalb</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Funktionenschar <small>Buch S. 68, A9</small></h4>
+<p class="given">fₐ(x) = [[2x² − x + a//x − 1]]</p>
+<p class="task">Zeige ohne Rechner: Alle Graphen haben dieselbe schräge Asymptote.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">(2x² − x + a) : (x − 1) = 2x + 1, Rest a + 1</div><div class="st">fₐ(x) = 2x + 1 + [[a + 1//x − 1]]</div><div class="st">Der Rest-Bruch geht gegen 0. a steckt nur im Rest.</div><div class="res">⇒ <span class="ans">y = 2x + 1 für jedes a</span></div></div></div><p class="note">Sonderfall a = −1: Der Rest ist 0, der Graph ist die Gerade selbst (mit Loch bei x = 1).</p></div></details></article>
+
+<article class="ex"><h4>Mit e-Funktionen <small>Buch S. 67, A7</small></h4>
+<p class="task">Hat der Graph eine schräge Asymptote?</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = 2x − e^x</span></li>
+<li class=""><b>b)</b><span>f(x) = e^x − e^(−x)</span></li>
+<li class=""><b>c)</b><span>f(x) = 7x + 3 − e^(−x)</span></li>
+<li class=""><b>d)</b><span>f(x) = x² + e^(−x)</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>e^x → 0 für x → −∞, e^(−x) → 0 für x → +∞.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">links: e^x → 0</div><div class="res">⇒ <span class="ans">ja: y = 2x (nur links)</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">links wächst e^(−x), rechts wächst e^x</div><div class="res">⇒ <span class="ans">nein</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">rechts: e^(−x) → 0</div><div class="res">⇒ <span class="ans">ja: y = 7x + 3 (nur rechts)</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">rechts bleibt x² übrig – keine Gerade</div><div class="st">links wächst e^(−x)</div><div class="res">⇒ <span class="ans">nein</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== 2.2 Grenzwert an einer Stelle ========== -->
+<section class="band" id="stelle"><div class="wrap">
+<div class="head"><span class="kap">2.2</span><h2>Grenzwert an einer Stelle und Definitionslücken</h2></div>
+<div class="vblock" id="vid-4" data-v="4">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster4.jpg"><source src="videos/Teil_4_stelle.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="7.4"><time>0:07</time>Definitionslücke</button><button type="button" data-t="24.4"><time>0:24</time>Von links und rechts</button><button type="button" data-t="47.4"><time>0:47</time>Hebbare Lücke</button><button type="button" data-t="67.4"><time>1:07</time>Polstellen</button><button type="button" data-t="89.0"><time>1:29</time>Sprung &amp; Rezept</button><button type="button" data-t="111.9"><time>1:52</time>Beispiel</button><button type="button" data-t="141.0"><time>2:21</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 4 · 2:42</div><h4>Kurz zusammengefasst</h4><p>An einer <b>Definitionslücke</b> x₀ (Nenner = 0) näherst du dich von links und von rechts. Faktorisieren und kürzen entscheidet: Kürzt sich der Faktor weg, ist die Lücke <b>hebbar</b>, sonst ist es eine <b>Polstelle</b>.</p><ul><li>Grenzwert nur, wenn links = rechts</li><li>(x − x₀)ᵏ bleibt im Nenner: k gerade ohne VZW, k ungerade mit VZW</li><li>an x₀ immer auch den Zähler prüfen</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Du näherst dich einer Stelle x₀ (meist einer Definitionslücke, wo der Nenner 0 wird) von <b>links</b> (x &lt; x₀) und von <b>rechts</b> (x &gt; x₀) und schaust, wohin f(x) geht. Nur wenn beide Seiten denselben Wert g liefern, gilt <span class="m">lim<sub>x→x₀</sub> f(x) = g</span>.</p>
+<h4>So gehst du vor</h4>
+<ol>
+<li>Nenner = 0 setzen ⇒ Definitionslücken x₀.</li>
+<li>Zähler und Nenner faktorisieren (ausklammern, binomische Formeln) und gemeinsame Faktoren kürzen.</li>
+<li>Kürzt sich (x − x₀) komplett weg ⇒ <b>hebbare Lücke</b>. Grenzwert = gekürzter Term an x₀.</li>
+<li>Bleibt (x − x₀)ᵏ im Nenner ⇒ <b>Polstelle</b>. k ungerade ⇒ <b>mit</b> Vorzeichenwechsel, k gerade ⇒ <b>ohne</b>. Richtung (+∞ oder −∞): Vorzeichen von Zähler und Restnenner prüfen.</li>
+<li>Betrag |x − x₀| im Term ⇒ links und rechts getrennt rechnen ⇒ evtl. <b>Sprung</b>.</li>
+</ol>
+</div>
+<div class="panel">
+<div class="ctl seg" id="w4p"></div>
+<div class="term" id="w4term"></div>
+<div class="fig" id="w4fig"><svg></svg></div>
+<div class="ctl" style="margin-top:10px"><label for="w4h">Abstand h</label><input type="range" id="w4h" min="0" max="30" value="8"><b id="w4hv" class="m"></b></div>
+<div class="read" id="w4read"></div>
+<div class="verdict ok" id="w4v"></div>
+</div>
+</div>
+
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>a) Polstelle ohne VZW <small>Übungsblatt, A1a</small></h4>
+<p class="given">f(x) = [[−x² + 16//x² − 6x + 9]]</p>
+<p class="task">Untersuche f an der Definitionslücke.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Nenner: x² − 6x + 9 = (x − 3)², also Lücke bei x₀ = 3</div><div class="st">Zähler bei 3: −9 + 16 = 7, nicht 0 ⇒ nichts zu kürzen</div><div class="st">(x − 3)² ist links und rechts positiv, der Zähler auch</div><div class="res">⇒ <span class="ans">Polstelle ohne VZW: beide Seiten → +∞</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>b) Polstelle mit VZW <small>Übungsblatt, A1b</small></h4>
+<p class="given">f(x) = [[−x² + 16//x − 3]]</p>
+<p class="task">Untersuche f an der Definitionslücke.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Lücke bei x₀ = 3, der Zähler ist dort 7 &gt; 0</div></div></div><div class="srow"><span class="slab">links</span><div><div class="st">x &lt; 3: Nenner negativ</div><div class="res">⇒ <span class="ans">f(x) → −∞</span></div></div></div><div class="srow"><span class="slab">rechts</span><div><div class="st">x &gt; 3: Nenner positiv</div><div class="res">⇒ <span class="ans">f(x) → +∞</span></div></div></div><p class="note">Polstelle mit Vorzeichenwechsel (von − nach +).</p></div></details></article>
+
+<article class="ex"><h4>c) Hebbare Lücke <small>Übungsblatt, A1c</small></h4>
+<p class="given">f(x) = [[x² − 16//x − 4]]</p>
+<p class="task">Untersuche f an der Definitionslücke.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Lücke bei x₀ = 4</div><div class="st">3. binomische Formel: x² − 16 = (x − 4)(x + 4)</div><div class="st">Kürzen: f(x) = x + 4 für x ≠ 4</div><div class="st">Einsetzen: 4 + 4 = 8</div><div class="res">⇒ <span class="ans">hebbare Lücke, Grenzwert 8</span></div></div></div><p class="note">Der Graph ist die Gerade y = x + 4 mit einem Loch bei (4 | 8).</p></div></details></article>
+
+<article class="ex"><h4>d) Lücke mit Sprung <small>Übungsblatt, A1d</small></h4>
+<p class="given">f(x) = [[x − 1//|x − 1|]] + 1</p>
+<p class="task">Untersuche f an der Definitionslücke.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Lücke bei x₀ = 1 (der Betrag wird 0)</div></div></div><div class="srow"><span class="slab">links</span><div><div class="st">x &lt; 1: |x − 1| = −(x − 1), der Bruch ist −1</div><div class="res">⇒ <span class="ans">f(x) → 0</span></div></div></div><div class="srow"><span class="slab">rechts</span><div><div class="st">x &gt; 1: |x − 1| = x − 1, der Bruch ist 1</div><div class="res">⇒ <span class="ans">f(x) → 2</span></div></div></div><p class="note">Links ≠ rechts: Sprung, kein Grenzwert.</p></div></details></article>
+
+<article class="ex"><h4>Graphen zuordnen <small>Übungsblatt, A2</small></h4>
+<p class="task">Bestimme Lücken und Polstellen und ordne die Graphen (1), (2), (3) vom Übungsblatt zu.</p>
+<ol class="parts">
+<li class=""><b>(A)</b><span>[[5(x² + 1)//(x + 2)²(x − 3)²(x + 1)]]</span></li>
+<li class=""><b>(B)</b><span>[[5(x + 1)//(x + 2)²(x − 1)(x² − 1)]]</span></li>
+<li class=""><b>(C)</b><span>[[5(x − 1)(x − 2)//(x² − 4)(x − 3)²]]</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Erst faktorisieren und kürzen. Quadrat im Nenner = ohne Vorzeichenwechsel.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">(A)</span><div><div class="st">nichts kürzbar</div><div class="st">x = −2: Quadrat, ohne VZW, beide Seiten −∞</div><div class="st">x = −1: mit VZW</div><div class="st">x = 3: Quadrat, ohne VZW, beide Seiten +∞</div><div class="res">⇒ <span class="ans">Graph (2)</span></div></div></div><div class="srow"><span class="slab">(B)</span><div><div class="st">x² − 1 = (x − 1)(x + 1), (x + 1) kürzen ⇒ [[5//(x + 2)²(x − 1)²]]</div><div class="st">x = −1: hebbar (Wert [[5//4]])</div><div class="st">x = −2 und x = 1: ohne VZW, +∞</div><div class="res">⇒ <span class="ans">Graph (3)</span></div></div></div><div class="srow"><span class="slab">(C)</span><div><div class="st">x² − 4 = (x − 2)(x + 2), (x − 2) kürzen</div><div class="st">x = 2: hebbar (Wert [[5//4]] = 1,25)</div><div class="st">x = −2: mit VZW</div><div class="st">x = 3: ohne VZW</div><div class="res">⇒ <span class="ans">Graph (1)</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Mehrere Lücken <small>Buch S. 74, A2</small></h4>
+<p class="task">Untersuche alle Definitionslücken.</p>
+<ol class="parts">
+<li class=""><b>c)</b><span>f(x) = [[1//(x − 1)²(x − 3)]]</span></li>
+<li class=""><b>e)</b><span>f(x) = [[x⁴ − 16//x² − 4]]</span></li>
+<li class=""><b>f)</b><span>f(x) = [[x + 3//x³ + 5x²]]</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">c)</span><div><div class="st">x = 1: Quadrat ⇒ ohne VZW. Der Rest [[1//x − 3]] ist bei 1 gleich −½ &lt; 0 ⇒ beide Seiten −∞</div><div class="st">x = 3: mit VZW, links −∞, rechts +∞</div><div class="res">⇒ <span class="ans">Pol ohne VZW bei 1, Pol mit VZW bei 3</span></div></div></div><div class="srow"><span class="slab">e)</span><div><div class="st">x⁴ − 16 = (x² − 4)(x² + 4) ⇒ f(x) = x² + 4</div><div class="res">⇒ <span class="ans">hebbare Lücken bei −2 und 2, Grenzwert jeweils 8</span></div></div></div><div class="srow"><span class="slab">f)</span><div><div class="st">Nenner: x²(x + 5)</div><div class="st">x = 0: Quadrat ⇒ ohne VZW. [[x + 3//x + 5]] bei 0 ist [[3//5]] &gt; 0 ⇒ beide Seiten +∞</div><div class="st">x = −5: mit VZW. [[x + 3//x²]] bei −5 ist −[[2//25]] &lt; 0 ⇒ links +∞, rechts −∞</div><div class="res">⇒ <span class="ans">Pol ohne VZW bei 0, Pol mit VZW bei −5</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== Grenzwertsätze ========== -->
+<section class="band tint" id="saetze"><div class="wrap">
+<div class="head"><span class="kap">2.2</span><h2>Grenzwertsätze</h2></div>
+<div class="vblock" id="vid-5" data-v="5">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster5.jpg"><source src="videos/Teil_5_grenzwertsaetze.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="6.0"><time>0:06</time>Die Idee</button><button type="button" data-t="29.2"><time>0:29</time>Die vier Sätze</button><button type="button" data-t="49.0"><time>0:49</time>Beispiel aus dem Buch</button><button type="button" data-t="69.7"><time>1:10</time>Vorsicht bei 0/0</button><button type="button" data-t="90.7"><time>1:31</time>Zum Mitrechnen</button><button type="button" data-t="117.6"><time>1:58</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 5 · 2:18</div><h4>Kurz zusammengefasst</h4><p>Mit den <b>Grenzwertsätzen</b> zerlegst du komplizierte Grenzwerte: Summe, Differenz, Produkt und Quotient berechnest du einzeln. Beim Quotienten darf der Grenzwert des Nenners <b>nicht 0</b> sein.</p><ul><li>Potenzen, Wurzeln, sin, cos: einfach einsetzen</li><li>0/0 ist kein Ergebnis – erst kürzen, dann einsetzen</li><li>3 Übungen zum Mitrechnen im Video</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Komplizierte Grenzwerte zerlegst du in einfache. Wenn <span class="m">lim u(x)</span> und <span class="m">lim v(x)</span> an der Stelle x₀ existieren, darfst du Summe, Differenz, Produkt und Quotient einzeln ausrechnen.</p>
+<h4>So gehst du vor</h4>
+<ol><li>Term in Summanden/Faktoren zerlegen.</li><li>Für Potenzen, Wurzeln, sin, cos und bˣ einfach x₀ einsetzen.</li><li>Zusammensetzen. Beim Quotienten prüfen: Nennergrenzwert ≠ 0.</li></ol>
+</div>
+<div class="panel mx">
+<div class="rule" style="margin-top:0"><ul>
+<li class="m">lim (u + v) = lim u + lim v</li>
+<li class="m">lim (u − v) = lim u − lim v</li>
+<li class="m">lim (u · v) = lim u · lim v</li>
+<li class="m">lim [[u//v]] = [[lim u//lim v]], falls lim v ≠ 0</li></ul></div>
+<p class="note">Ist lim v = 0, hilft der Satz nicht: dann kürzen (hebbare Lücke) oder Vorzeichen untersuchen (Polstelle), wie im Abschnitt davor.</p>
+</div>
+</div>
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>u und v <small>Buch S. 76, A7</small></h4>
+<p class="given">u(x) = 2x + 3   und   v(x) = x² + 2</p>
+<p class="task">Berechne die Grenzwerte.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>lim<sub>x→2</sub> (u + v)</span></li>
+<li class=""><b>b)</b><span>lim<sub>x→−2</sub> (u − v)</span></li>
+<li class=""><b>c)</b><span>lim<sub>x→0</sub> (u · v)</span></li>
+<li class=""><b>d)</b><span>lim<sub>x→5</sub> [[u//v]]</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Erst u und v an der Stelle ausrechnen, dann verknüpfen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">u(2) + v(2) = 7 + 6</div><div class="res">⇒ <span class="ans">13</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">u(−2) − v(−2) = −1 − 6</div><div class="res">⇒ <span class="ans">−7</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">u(0) · v(0) = 3 · 2</div><div class="res">⇒ <span class="ans">6</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">u(5) = 13, v(5) = 27 (nicht 0)</div><div class="res">⇒ <span class="ans">[[13//27]]</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Einsetzen <small>Buch S. 76, A8</small></h4>
+<p class="task">Berechne. Hier darfst du überall einfach einsetzen.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>lim<sub>x→2</sub> (3x⁴ + 2^x − 7)</span></li>
+<li class=""><b>e)</b><span>lim<sub>x→2</sub> (4x³ − 6x² − 3)²</span></li>
+<li class=""><b>f)</b><span>lim<sub>x→1</sub> [[3x² − 1//2x − 1]]</span></li>
+<li class=""><b>i)</b><span>lim<sub>x→π</sub> [[cos(x)//x]]</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">3 · 16 + 4 − 7</div><div class="res">⇒ <span class="ans">45</span></div></div></div><div class="srow"><span class="slab">e)</span><div><div class="st">(32 − 24 − 3)² = 5²</div><div class="res">⇒ <span class="ans">25</span></div></div></div><div class="srow"><span class="slab">f)</span><div><div class="st">[[3 − 1//2 − 1]] = [[2//1]]</div><div class="res">⇒ <span class="ans">2</span></div></div></div><div class="srow"><span class="slab">i)</span><div><div class="st">cos(π) = −1</div><div class="res">⇒ <span class="ans">−[[1//π]]</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Produkt und Quotient <small>Buch S. 76, A8</small></h4>
+<p class="task">Berechne.</p>
+<ol class="parts">
+<li class=""><b>c)</b><span>lim<sub>x→3</sub> (2x + 4)(7x + 3)</span></li>
+<li class=""><b>g)</b><span>lim<sub>x→0</sub> [[7x + 1//3x + 2]]</span></li>
+<li class=""><b>h)</b><span>lim<sub>x→π/2</sub> (sin x)²</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">c)</span><div><div class="st">10 · 24</div><div class="res">⇒ <span class="ans">240</span></div></div></div><div class="srow"><span class="slab">g)</span><div><div class="st">[[0 + 1//0 + 2]]</div><div class="res">⇒ <span class="ans">[[1//2]]</span></div></div></div><div class="srow"><span class="slab">h)</span><div><div class="st">sin([[π//2]]) = 1, also 1²</div><div class="res">⇒ <span class="ans">1</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== Stetigkeit ========== -->
+<section class="band" id="stetig"><div class="wrap">
+<div class="head"><span class="kap">2.2</span><h2>Stetigkeit</h2></div>
+<div class="vblock" id="vid-6" data-v="6">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster6.jpg"><source src="videos/Teil_6_stetigkeit.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="6.0"><time>0:06</time>Anschauung</button><button type="button" data-t="20.0"><time>0:20</time>Definition</button><button type="button" data-t="37.5"><time>0:37</time>Parameter bestimmen</button><button type="button" data-t="61.2"><time>1:01</time>Knick oder Sprung?</button><button type="button" data-t="82.2"><time>1:22</time>Stetig im Intervall</button><button type="button" data-t="108.7"><time>1:49</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 6 · 2:09</div><h4>Kurz zusammengefasst</h4><p><b>Stetig</b> heißt: ohne Absetzen zeichnen – kein Sprung, kein Loch. Genau: <b>linker Grenzwert = rechter Grenzwert = Funktionswert</b>. Bei abschnittsweisen Funktionen setzt du die Teile an der Nahtstelle gleich.</p><ul><li>Nahtstelle einsetzen, gleichsetzen, Parameter bestimmen</li><li>Polynome, sin, cos, eˣ sind überall stetig</li><li>an einer Definitionslücke weder stetig noch unstetig</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Anschaulich: Du kannst den Graph an der Stelle x₀ zeichnen, ohne den Stift abzusetzen. Kein Sprung, kein Loch.</p>
+<div class="rule"><p><b>f ist an x₀ stetig</b>, wenn</p><ol style="margin:0"><li>f(x₀) definiert ist,</li><li><span class="m">lim<sub>x→x₀</sub> f(x)</span> existiert (links = rechts),</li><li>dieser Grenzwert gleich f(x₀) ist.</li></ol></div>
+<h4>So gehst du vor (abschnittsweise Funktion)</h4>
+<ol><li>Linker Grenzwert: x₀ in den linken Term einsetzen.</li><li>f(x₀) und rechter Grenzwert: x₀ in den Term einsetzen, zu dem x₀ gehört (≥ bzw. ≤).</li><li>Gleichsetzen. Mit Parameter: nach dem Parameter auflösen.</li></ol>
+<p><span class="lk">LK</span> <b>Stetig im Intervall</b> heißt: an jeder Stelle stetig. Polynome, sin, cos, eˣ, √x sind stetig; Summen, Produkte, Verkettungen und Quotienten (Nenner ≠ 0) stetiger Funktionen auch.</p>
+</div>
+<div class="panel">
+<div class="ctl seg" id="w5p"></div>
+<div class="term" id="w5term"></div>
+<div class="ctl"><label for="w5a" id="w5al">a =</label><input type="range" id="w5a" min="-10" max="10" step="0.5" value="0"><b id="w5av" class="m" style="width:4ch"></b></div>
+<div class="fig" id="w5fig"><svg></svg></div>
+<div class="read" id="w5read"></div>
+<div class="verdict" id="w5v"></div>
+</div>
+</div>
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Parameter bestimmen <small>Übungsblatt, A1</small></h4>
+<p class="task">Bestimme a so, dass f an der Nahtstelle stetig ist.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = <span class="pw"><span>2x + 1</span><span>für x &lt; 2</span><span>x + a</span><span>für x ≥ 2</span></span></span></li>
+<li class=""><b>b)</b><span>f(x) = <span class="pw"><span>x² − 2x + 1</span><span>für x &lt; 3</span><span>x² + a</span><span>für x ≥ 3</span></span></span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Die Nahtstelle in beide Teile einsetzen und gleichsetzen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">links: 2 · 2 + 1 = 5</div><div class="st">rechts: 2 + a</div><div class="st">5 = 2 + a</div><div class="res">⇒ <span class="ans">a = 3</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">links: 9 − 6 + 1 = 4</div><div class="st">rechts: 9 + a</div><div class="st">4 = 9 + a</div><div class="res">⇒ <span class="ans">a = −5</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Stetig an der Stelle 0? <small>Übungsblatt, A2</small></h4>
+<p class="task">Ist f an der Stelle 0 stetig?</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = <span class="pw"><span>sin(x)</span><span>für x &lt; 0</span><span>−sin(x)</span><span>für x ≥ 0</span></span></span></li>
+<li class=""><b>b)</b><span>f(x) = <span class="pw"><span>cos(x)</span><span>für x &lt; 0</span><span>−cos(x)</span><span>für x ≥ 0</span></span></span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">links: sin(0) = 0</div><div class="st">rechts: −sin(0) = 0</div><div class="res">⇒ <span class="ans">stetig (aber mit Knick)</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">links: cos(0) = 1</div><div class="st">rechts: −cos(0) = −1</div><div class="res">⇒ <span class="ans">unstetig (Sprung)</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Stetig auf ganz ℝ <small>Übungsblatt, A3</small></h4>
+<p class="task">Begründe: f ist überall stetig.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = |sin(x)|</span></li>
+<li class=""><b>b)</b><span>f(x) = [[x//1 + x²]]</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">sin ist stetig, der Betrag auch</div><div class="st">Verkettung stetiger Funktionen ist stetig</div><div class="res">⇒ <span class="ans">stetig</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">Zähler und Nenner sind stetig</div><div class="st">1 + x² ist mindestens 1, also nie 0</div><div class="res">⇒ <span class="ans">stetig</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Größte Stetigkeitsintervalle <small>Übungsblatt, A4</small></h4>
+<p class="task">Gib die größten Intervalle an, auf denen f stetig ist.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = [[x²//4 − x²]]</span></li>
+<li class=""><b>b)</b><span>f(x) = [[x²//x(x + 5)(x − 1)]]</span></li>
+<li class=""><b>c)</b><span>f(x) = [[x//(x + 5)(x − 1)]]</span></li>
+<li class=""><b>d)</b><span>f(x) = [[1//sin(x)]]</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Erst die Stellen suchen, an denen der Nenner 0 wird.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">Nenner 0 bei −2 und 2</div><div class="res">⇒ <span class="ans">]−∞; −2[,  ]−2; 2[,  ]2; ∞[</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">Nenner 0 bei −5, 0 und 1</div><div class="res">⇒ <span class="ans">]−∞; −5[,  ]−5; 0[,  ]0; 1[,  ]1; ∞[</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">Nenner 0 bei −5 und 1</div><div class="res">⇒ <span class="ans">]−∞; −5[,  ]−5; 1[,  ]1; ∞[</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">sin(x) = 0 bei 0, ±π, ±2π, …</div><div class="res">⇒ <span class="ans">]kπ; (k + 1)π[ für jede ganze Zahl k</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Gespiegelt stetig <small>Übungsblatt, A5</small></h4>
+<p class="given">f ist stetig.   g(x) = <span class="pw"><span>f(x)</span><span>für x &lt; a</span><span>−f(x)</span><span>für x ≥ a</span></span></p>
+<p class="task">Zeige: Wenn g bei a stetig ist, dann ist f(a) = 0.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">links: g geht gegen f(a), weil f stetig ist</div><div class="st">rechts: g(a) = −f(a)</div><div class="st">stetig heißt gleich: f(a) = −f(a), also 2f(a) = 0</div><div class="res">⇒ <span class="ans">f(a) = 0</span></div></div></div><p class="note">Bild: Ab a wird f an der x-Achse gespiegelt. Ohne Sprung geht das nur, wenn f bei a die x-Achse trifft.</p></div></details></article>
+
+<article class="ex"><h4>Parameter t <small>Buch S. 78, A12</small></h4>
+<p class="task">Bestimme t so, dass f stetig ist.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = <span class="pw"><span>x²</span><span>für x &lt; 1</span><span>2x − t</span><span>für x ≥ 1</span></span></span></li>
+<li class=""><b>b)</b><span>f(x) = <span class="pw"><span>t · x + 5</span><span>für x &lt; −2</span><span>x³</span><span>für x ≥ −2</span></span></span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">links: 1² = 1, rechts: 2 − t</div><div class="st">1 = 2 − t</div><div class="res">⇒ <span class="ans">t = 1</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">links: −2t + 5, rechts: (−2)³ = −8</div><div class="st">−2t + 5 = −8, also −2t = −13</div><div class="res">⇒ <span class="ans">t = 6,5</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== Differenzierbarkeit ========== -->
+<section class="band tint" id="diff"><div class="wrap">
+<div class="head"><span class="kap">2.2</span><h2>Differenzierbarkeit</h2><span class="lk">LK</span></div>
+<div class="vblock" id="vid-7" data-v="7">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster7.jpg"><source src="videos/Teil_7_differenzierbarkeit.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="6.0"><time>0:06</time>Glatt oder Knick?</button><button type="button" data-t="26.3"><time>0:26</time>Differenzenquotient</button><button type="button" data-t="55.6"><time>0:56</time>Zusammenhang mit Stetigkeit</button><button type="button" data-t="72.3"><time>1:12</time>Vorgehen</button><button type="button" data-t="94.5"><time>1:35</time>Gleiche Steigung</button><button type="button" data-t="112.4"><time>1:52</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 7 · 2:15</div><h4>Kurz zusammengefasst</h4><p><b>Differenzierbar</b> heißt: eindeutige Tangente, kein Knick, kein Sprung. Du prüfst den <b>Differenzenquotienten</b> für h > 0 und h < 0 – beide Grenzwerte müssen gleich sein.</p><ul><li>differenzierbar ⇒ stetig, aber nicht umgekehrt (|x|)</li><li>erst Stetigkeit, dann Ableitungen an der Nahtstelle vergleichen</li><li>gleiche Steigung reicht nicht, wenn f springt</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>f ist an x₀ <b>differenzierbar</b>, wenn der Graph dort eine eindeutige Tangente hat, also f′(x₀) existiert. Bei einem <b>Knick</b> gibt es links und rechts verschiedene Steigungen, also keine Tangente.</p>
+<div class="rule"><p>differenzierbar ⇒ stetig. Umgekehrt nicht: |x| ist stetig, hat aber bei 0 einen Knick. Unstetig ⇒ sicher nicht differenzierbar.</p></div>
+<h4>So gehst du vor</h4>
+<ol><li>Erst Stetigkeit prüfen. Unstetig ⇒ fertig, nicht differenzierbar.</li><li>Differenzenquotient <span class="m">[[f(x₀ + h) − f(x₀)//h]]</span> einmal für h &lt; 0 und einmal für h &gt; 0 gegen 0 laufen lassen.</li><li>Beide Grenzwerte gleich ⇒ differenzierbar.</li></ol>
+</div>
+<div class="panel">
+<div class="ctl seg" id="w6p"></div>
+<div class="term" id="w6term"></div>
+<div class="fig" id="w6fig"><svg></svg></div>
+<div class="ctl" style="margin-top:10px"><label for="w6h">h</label><input type="range" id="w6h" min="0" max="30" value="4"><b id="w6hv" class="m"></b></div>
+<div class="read" id="w6read"></div>
+<div class="verdict no" id="w6v"></div>
+</div>
+</div>
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Betrag mit Knick <small>Buch S. 78, A13</small></h4>
+<p class="given">f(x) = |x² − 1|</p>
+<p class="task">Zeige: f ist an der Stelle 1 nicht differenzierbar.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Differenzenquotient [[f(1 + h) − f(1)//h]] einmal für h &gt; 0 und einmal für h &lt; 0.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">h &gt; 0</span><div><div class="st">f(1 + h) = (1 + h)² − 1 = 2h + h²</div><div class="st">[[2h + h²//h]] = 2 + h</div><div class="res">⇒ <span class="ans">→ 2</span></div></div></div><div class="srow"><span class="slab">h &lt; 0</span><div><div class="st">f(1 + h) = −(2h + h²)</div><div class="st">Quotient: −2 − h</div><div class="res">⇒ <span class="ans">→ −2</span></div></div></div><div class="srow nolab"><div><div class="st">2 ≠ −2: Knick</div><div class="res">⇒ <span class="ans">nicht differenzierbar</span></div></div></div><p class="note">Bei x = −1 genauso.</p></div></details></article>
+
+<article class="ex"><h4>Stetig und differenzierbar? <small>Buch S. 78, A14</small></h4>
+<p class="task">Ist f an der Nahtstelle stetig? Ist f dort differenzierbar?</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = <span class="pw"><span>x</span><span>für x ≤ 2</span><span>x − 1</span><span>für x &gt; 2</span></span></span></li>
+<li class=""><b>b)</b><span>f(x) = <span class="pw"><span>x</span><span>für x &lt; 0</span><span>x²</span><span>für x ≥ 0</span></span></span></li>
+<li class=""><b>c)</b><span>f(x) = <span class="pw"><span>2x − 1</span><span>für x &lt; −3</span><span>3x − 2</span><span>für x ≥ −3</span></span></span></li>
+<li class=""><b>d)</b><span>f(x) = <span class="pw"><span>2x − 1</span><span>für x &lt; 5</span><span>2x + 1</span><span>für x ≥ 5</span></span></span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Erst die Stetigkeit prüfen. Nur wenn f stetig ist, die Steigungen links und rechts vergleichen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">f(2) = 2, rechts → 2 − 1 = 1</div><div class="res">⇒ <span class="ans">unstetig, nicht differenzierbar</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">links → 0, f(0) = 0: stetig</div><div class="st">Steigung links 1, rechts 2 · 0 = 0</div><div class="res">⇒ <span class="ans">stetig, nicht differenzierbar</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">links → −7, f(−3) = −11</div><div class="res">⇒ <span class="ans">unstetig, nicht differenzierbar</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">links → 9, f(5) = 11</div><div class="st">gleiche Steigung 2 hilft nicht</div><div class="res">⇒ <span class="ans">unstetig, nicht differenzierbar</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== 2.3 Symmetrie ========== -->
+<section class="band" id="symmetrie"><div class="wrap">
+<div class="head"><span class="kap">2.3</span><h2>Symmetrie</h2></div>
+<div class="vblock" id="vid-8" data-v="8">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster8.jpg"><source src="videos/Teil_8_symmetrie.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="6.0"><time>0:06</time>Achsensymmetrie</button><button type="button" data-t="26.0"><time>0:26</time>Punktsymmetrie</button><button type="button" data-t="45.5"><time>0:46</time>Schnelltest</button><button type="button" data-t="62.7"><time>1:03</time>Milas Fehler</button><button type="button" data-t="89.8"><time>1:30</time>Andere Funktionen</button><button type="button" data-t="107.6"><time>1:48</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 8 · 2:11</div><h4>Kurz zusammengefasst</h4><p><b>Achsensymmetrisch</b> zur y-Achse: f(−x) = f(x). <b>Punktsymmetrisch</b> zum Ursprung: f(−x) = −f(x). Bei Polynomen genügt ein Blick auf die Exponenten.</p><ul><li>nur gerade Exponenten ⇒ y-Achse</li><li>nur ungerade ⇒ Ursprung · gemischt ⇒ keine</li><li>die Konstante zählt als gerade (x⁰)</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p>Du prüfst, ob der Graph spiegelbildlich ist. Das spart Arbeit: Kennst du eine Hälfte, kennst du die andere.</p>
+<div class="rule"><ul>
+<li><b>Achsensymmetrisch zur y-Achse:</b> f(−x) = f(x) für alle x</li>
+<li><b>Punktsymmetrisch zum Ursprung:</b> f(−x) = −f(x) für alle x</li></ul></div>
+<h4>So gehst du vor</h4>
+<ol><li>−x überall für x einsetzen und vereinfachen: f(−x) = …</li><li>Mit f(x) und mit −f(x) vergleichen.</li><li>Schnelltest ganzrational: nur gerade Exponenten ⇒ y-Achse; nur ungerade ⇒ Ursprung; gemischt ⇒ keins von beiden. <b>Achtung:</b> eine Konstante ist x⁰, also gerade!</li></ol>
+<p><span class="lk">LK</span> Symmetrie zur Achse x = a: f(a − x) = f(a + x). Zum Punkt (a | b): f(a − x) + f(a + x) = 2b.</p>
+</div>
+<div class="panel">
+<div class="ctl seg" id="w7p"></div>
+<div class="term" id="w7term"></div>
+<div id="w7c" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 12px"></div>
+<div class="fig" id="w7fig"><svg></svg></div>
+<div class="ctl" style="margin-top:10px"><label for="w7x">Stelle x</label><input type="range" id="w7x" min="0" max="3" step="0.05" value="1.5"></div>
+<div class="read" id="w7read"></div>
+<div class="verdict ok" id="w7v"></div>
+</div>
+</div>
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Mila <small>Buch S. 80, A2</small></h4>
+<p class="given">f(x) = 2x³ + 2x + 1</p>
+<p class="task">Mila: „Nur ungerade Exponenten, also punktsymmetrisch zum Ursprung.“ Stimmt das?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Die 1 ist 1 · x⁰ – und 0 ist gerade!</div><div class="st">f(−x) = −2x³ − 2x + 1</div><div class="st">−f(x) = −2x³ − 2x − 1, das ist nicht dasselbe</div><div class="res">⇒ <span class="ans">Nein, nicht punktsymmetrisch zum Ursprung.</span></div></div></div><p class="note">Der Graph ist punktsymmetrisch zum Punkt (0 | 1).</p></div></details></article>
+
+<article class="ex"><h4>Nicht nur Polynome <small>Buch S. 80, A3</small></h4>
+<p class="task">Untersuche auf Symmetrie.</p>
+<ol class="parts">
+<li class=""><b>d)</b><span>f(x) = x · √(x² + 2)</span></li>
+<li class=""><b>e)</b><span>f(x) = x · sin(x)</span></li>
+<li class=""><b>f)</b><span>f(x) = sin(x) + cos(x)</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>sin(−x) = −sin(x) und cos(−x) = cos(x).</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">d)</span><div><div class="st">f(−x) = −x · √(x² + 2) = −f(x)</div><div class="res">⇒ <span class="ans">punktsymmetrisch zum Ursprung</span></div></div></div><div class="srow"><span class="slab">e)</span><div><div class="st">f(−x) = (−x) · (−sin x) = x · sin x = f(x)</div><div class="res">⇒ <span class="ans">achsensymmetrisch zur y-Achse</span></div></div></div><div class="srow"><span class="slab">f)</span><div><div class="st">f(−x) = −sin x + cos x</div><div class="st">das ist weder f(x) noch −f(x)</div><div class="res">⇒ <span class="ans">keine Symmetrie</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Moritz <small>Buch S. 80, A4</small></h4>
+<p class="given">g(x) = (x − 1)³ + 2</p>
+<p class="task">Moritz: „g(−x) ist weder g(x) noch −g(x), also hat g keine Symmetrie.“ Hat er recht?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Zur y-Achse und zum Ursprung: stimmt, keine.</div><div class="st">Aber g ist y = x³, 1 nach rechts und 2 nach oben verschoben.</div><div class="st">x³ ist punktsymmetrisch zu (0 | 0).</div><div class="res">⇒ <span class="ans">g ist punktsymmetrisch zu (1 | 2).</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Symmetrie zeigen <small>Buch S. 81, A7 und A8</small></h4>
+<p class="task">Zeige die Symmetrie.</p>
+<ol class="parts">
+<li class=""><b>A7 c)</b><span>f(x) = √(x⁴ + 2x² + 6)</span></li>
+<li class=""><b>A8 a)</b><span>f(x) = sin(x³ − x)</span></li>
+<li class=""><b>A8 c)</b><span>f(x) = [[x⁷ − x³//2x² − 1]]</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">A7 c)</span><div><div class="st">unter der Wurzel nur gerade Potenzen ⇒ f(−x) = f(x)</div><div class="res">⇒ <span class="ans">y-Achse</span></div></div></div><div class="srow"><span class="slab">A8 a)</span><div><div class="st">sin((−x)³ + x) = sin(−(x³ − x)) = −sin(x³ − x)</div><div class="res">⇒ <span class="ans">Ursprung</span></div></div></div><div class="srow"><span class="slab">A8 c)</span><div><div class="st">Zähler (nur ungerade) wird zu −(x⁷ − x³)</div><div class="st">Nenner (nur gerade) bleibt gleich</div><div class="st">also f(−x) = −f(x)</div><div class="res">⇒ <span class="ans">Ursprung</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Verschoben <small>Buch S. 81, A9</small></h4>
+<p class="given">f(x) = −0,125x⁴ + x³ − 2x² + 3</p>
+<p class="task">Verschiebe den Graphen um 2 nach links: f₁(x) = f(x + 2). Zeige, dass f₁ achsensymmetrisch ist.</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f(x + 2) ausmultiplizieren:</div><div class="st">f₁(x) = −0,125x⁴ + x² + 1</div><div class="st">nur gerade Exponenten</div><div class="res">⇒ <span class="ans">f₁ ist symmetrisch zur y-Achse, also f symmetrisch zur Geraden x = 2.</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Symmetrie zu x = a <span class=lk>LK</span> <small>Buch S. 81, A10</small></h4>
+<p class="given">f(x) = [[15//2 + (x − 8)²]]</p>
+<p class="task">Zeige: Der Graph ist symmetrisch zur Geraden x = 8.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Zeige f(8 − x) = f(8 + x).</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f(8 − x) = [[15//2 + (−x)²]] = [[15//2 + x²]]</div><div class="st">f(8 + x) = [[15//2 + x²]]</div><div class="st">beide sind gleich</div><div class="res">⇒ <span class="ans">symmetrisch zu x = 8</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+<!-- ========== 2.4 Monotonie ========== -->
+<section class="band tint" id="monotonie"><div class="wrap">
+<div class="head"><span class="kap">2.4</span><h2>Monotonie und Monotoniesatz</h2></div>
+<div class="vblock" id="vid-9" data-v="9">
+<div class="vplayer"><video controls preload="metadata" playsinline poster="img/poster9.jpg"><source src="videos/Teil_9_monotonie.mp4" type="video/mp4">Dein Browser kann dieses Video nicht abspielen.</video>
+<div class="vchaps" aria-label="Kapitel"><button type="button" data-t="0.0"><time>0:00</time>Start</button><button type="button" data-t="6.4"><time>0:06</time>Steigend und fallend</button><button type="button" data-t="25.9"><time>0:26</time>Monotoniesatz</button><button type="button" data-t="47.2"><time>0:47</time>Vorgehen</button><button type="button" data-t="66.5"><time>1:06</time>Vorzeichentabelle</button><button type="button" data-t="94.2"><time>1:34</time>Die Falle</button><button type="button" data-t="113.8"><time>1:54</time>Merke</button></div></div>
+<div class="vsum"><div class="vlabel">Video 9 · 2:16</div><h4>Kurz zusammengefasst</h4><p><b>Streng monoton steigend</b> heißt: nach rechts bergauf. Der <b>Monotoniesatz</b>: f′ > 0 ⇒ f steigt, f′ < 0 ⇒ f fällt. Mit der Vorzeichentabelle bestimmst du die Intervalle.</p><ul><li>f′ bilden → Nullstellen → Testwert je Intervall</li><li>Vorzeichenwechsel nur an Nullstellen von f′</li><li>x³: f′(0) = 0 und trotzdem überall steigend</li></ul>
+<button type="button" class="vseen" aria-pressed="false">Als angesehen markieren</button></div>
+</div>
+<div class="two">
+<div class="txt mx">
+<h4>Worum geht's?</h4>
+<p><b>Streng monoton steigend:</b> Für x₂ &gt; x₁ gilt f(x₂) &gt; f(x₁). Nach rechts geht es immer bergauf. <b>Streng monoton fallend:</b> f(x₂) &lt; f(x₁), immer bergab.</p>
+<div class="rule"><p><b>Monotoniesatz</b></p><ul><li>f′(x) &gt; 0 im ganzen Intervall ⇒ f dort streng monoton <b>steigend</b></li><li>f′(x) &lt; 0 im ganzen Intervall ⇒ f dort streng monoton <b>fallend</b></li></ul></div>
+<h4>So gehst du vor (Vorzeichentabelle)</h4>
+<ol><li>Ableitung f′(x) bilden.</li><li>Nullstellen von f′ bestimmen (ausklammern, pq-Formel).</li><li>In jedem Intervall zwischen den Nullstellen einen Testwert in f′ einsetzen. Ein Testwert reicht: f′ ist stetig und kann das Vorzeichen nur an einer Nullstelle wechseln.</li><li>Vorzeichen ⇒ Monotonie.</li></ol>
+<p class="note">Am Graph von f′: liegt f′ oberhalb der x-Achse, steigt f; liegt f′ unterhalb, fällt f.</p>
+</div>
+<div class="panel stack2">
+<div class="ctl seg" id="w8p"></div>
+<div class="term" id="w8term"></div>
+<div class="fig" id="w8f"><svg></svg></div>
+<div class="fig sm" id="w8d" style="margin-top:6px"><svg></svg></div>
+<div class="ctl" style="margin-top:10px"><label for="w8x">x =</label><input type="range" id="w8x" min="0" max="400" value="120"><b id="w8xv" class="m"></b></div>
+<div class="verdict" id="w8v"></div>
+<div class="scroll" style="margin-top:12px"><table class="stack" id="w8t"></table></div>
+</div>
+</div>
+<h3>Übungen</h3>
+<div class="exs mx">
+<article class="ex"><h4>Vorzeichentabelle <small>Übungsblatt Monotonie, A1</small></h4>
+<p class="task">Wo steigt die Funktion, wo fällt sie?</p>
+<ol class="parts">
+<li class=""><b>f</b><span>f(x) = ⅔x³ − 2x − 1</span></li>
+<li class=""><b>g</b><span>g(x) = ⅓x³ + ½x² − 6x − 3</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Ableitung bilden, Nullstellen bestimmen, in jedem Intervall einen Testwert in die Ableitung einsetzen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">f</span><div><div class="st">f′(x) = 2x² − 2 = 2(x − 1)(x + 1), Nullstellen −1 und 1</div><div class="st">Testwerte: f′(−2) = 6, f′(0) = −2, f′(2) = 6</div><div class="res">⇒ <span class="ans">steigt für x &lt; −1 und x &gt; 1<br>fällt für −1 &lt; x &lt; 1</span></div></div></div><div class="srow"><span class="slab">g</span><div><div class="st">g′(x) = x² + x − 6 = (x + 3)(x − 2), Nullstellen −3 und 2</div><div class="st">Testwerte: g′(−4) = 6, g′(0) = −6, g′(3) = 6</div><div class="res">⇒ <span class="ans">steigt für x &lt; −3 und x &gt; 2<br>fällt für −3 &lt; x &lt; 2</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Höhere Grade <small>Übungsblatt Monotonie, A1</small></h4>
+<p class="task">Wo steigt die Funktion, wo fällt sie?</p>
+<ol class="parts">
+<li class=""><b>h</b><span>h(x) = ⅕x⁵ − [[5//3]]x³ + 4x + 1</span></li>
+<li class=""><b>k</b><span>k(x) = ¼x⁴ + x³ − 2x² + 1</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">h</span><div><div class="st">h′(x) = x⁴ − 5x² + 4</div><div class="st">mit z = x²: z² − 5z + 4 = 0, also z = 1 oder z = 4</div><div class="st">Nullstellen von h′: −2, −1, 1, 2</div><div class="res">⇒ <span class="ans">steigt: x &lt; −2, −1 &lt; x &lt; 1, x &gt; 2<br>fällt: −2 &lt; x &lt; −1, 1 &lt; x &lt; 2</span></div></div></div><div class="srow"><span class="slab">k</span><div><div class="st">k′(x) = x³ + 3x² − 4x = x(x + 4)(x − 1)</div><div class="st">Nullstellen von k′: −4, 0, 1</div><div class="res">⇒ <span class="ans">fällt: x &lt; −4 und 0 &lt; x &lt; 1<br>steigt: −4 &lt; x &lt; 0 und x &gt; 1</span></div></div></div><p class="note">Alle vier Funktionen kannst du oben im Graphen auswählen, dort steht die Tabelle.</p></div></details></article>
+
+<article class="ex"><h4>Claras Vorgehen <small>Buch S. 88, A5</small></h4>
+<p class="given">f(x) = ¼x⁴ − x³ + 5,   f′(x) = x²(x − 3)</p>
+<p class="task">Clara setzt nur −1, 2 und 4 in f′ ein. Warum reicht das? Wo steigt und wo fällt f?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Nullstellen von f′: 0 und 3 ⇒ drei Intervalle, je ein Testwert</div><div class="st">Zwischen zwei Nullstellen wechselt f′ das Vorzeichen nicht.</div><div class="st">f′(−1) = −4, f′(2) = −4, f′(4) = 16</div><div class="res">⇒ <span class="ans">fällt für x &lt; 3, steigt für x &gt; 3</span></div></div></div><p class="note">Bei x = 0 ist f′ = 0, aber f fällt dort einfach weiter.</p></div></details></article>
+
+<article class="ex"><h4>Nadine und Merve <small>Buch S. 88, A4</small></h4>
+<p class="given">f(x) = x³</p>
+<p class="task">Nadine: „f′(0) = 0, also ist f nicht überall streng monoton steigend.“ Merve: „Doch, ist es!“ Wer hat recht?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Für x₂ &gt; x₁ ist immer x₂³ &gt; x₁³ – die Definition ist erfüllt.</div><div class="st">Der Monotoniesatz gilt nur in eine Richtung: f′ &gt; 0 ⇒ steigend.</div><div class="st">f′ darf an einzelnen Stellen 0 sein.</div><div class="res">⇒ <span class="ans">Merve hat recht.</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Ohne Ableitung <small>Buch S. 87, A2</small></h4>
+<p class="task">Wo steigt f, wo fällt f? Ohne Ableitung, nur mit Wissen über den Graphen.</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = (x + 1)² − 2</span></li>
+<li class=""><b>b)</b><span>f(x) = −½√(x − 1)</span></li>
+<li class=""><b>c)</b><span>f(x) = [[1//(x + 2)³]] − 5</span></li>
+<li class=""><b>e)</b><span>f(x) = log₂(x + 3)</span></li>
+<li class=""><b>f)</b><span>f(x) = −√(x + 2)</span></li>
+</ol>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">Normalparabel mit Scheitel (−1 | −2)</div><div class="res">⇒ <span class="ans">fällt für x &lt; −1, steigt für x &gt; −1</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">√ steigt, der Faktor −½ dreht das um</div><div class="res">⇒ <span class="ans">fällt auf [1; ∞[</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">wie [[1//x³]], 2 nach links und 5 nach unten</div><div class="res">⇒ <span class="ans">fällt auf ]−∞; −2[ und auf ]−2; ∞[ (jeweils einzeln!)</span></div></div></div><div class="srow"><span class="slab">e)</span><div><div class="st">log₂ steigt, 3 nach links verschoben</div><div class="res">⇒ <span class="ans">steigt auf ]−3; ∞[</span></div></div></div><div class="srow"><span class="slab">f)</span><div><div class="st">√ steigt, das Minus dreht es um</div><div class="res">⇒ <span class="ans">fällt auf [−2; ∞[</span></div></div></div></div></details></article>
+
+<article class="ex"><h4>Aus dem Graphen von f′ <small>Buch S. 86</small></h4>
+<p class="given">Der Graph von f′ ist eine nach oben geöffnete Parabel mit den Nullstellen 1 und 3.</p>
+<p class="task">Wo steigt f, wo fällt f?</p>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f′ &gt; 0 für x &lt; 1 und für x &gt; 3</div><div class="st">f′ &lt; 0 für 1 &lt; x &lt; 3</div><div class="res">⇒ <span class="ans">f steigt bis 1, fällt von 1 bis 3, steigt ab 3</span></div></div></div></div></details></article>
+</div>
+</div></section>
+
+
+<!-- ========== Klausurtraining ========== -->
+<section class="band tint" id="training"><div class="wrap">
+<div class="head"><span class="kap">✎</span><h2>Klausurtraining</h2></div>
+<p class="lead">Alle Aufgaben an einem Ort: die Aufgaben aus <b>Buch und Übungsblatt</b> aus den Kapiteln oben und 15 neue Aufgaben, die mit <span class="by-claude">von Claude erstellt</span> markiert sind. Filtere nach Thema, zieh dir eine Probeklausur und hake ab, was du kannst.</p>
+<div class="ctl" style="margin-top:14px"><label>Thema</label><div class="seg" id="trTopic">
+<button type="button" aria-pressed="true" data-v="">Alle</button><button type="button" aria-pressed="false" data-v="2.1">2.1 Unendlich</button><button type="button" aria-pressed="false" data-v="2.2">2.2 Grenzwerte</button><button type="button" aria-pressed="false" data-v="2.3">2.3 Symmetrie</button><button type="button" aria-pressed="false" data-v="2.4">2.4 Monotonie</button></div></div>
+<div class="ctl"><label>Quelle</label><div class="seg" id="trSrc">
+<button type="button" aria-pressed="true" data-v="">Alle</button><button type="button" aria-pressed="false" data-v="buch">Buch &amp; Übungsblatt</button><button type="button" aria-pressed="false" data-v="claude">von Claude erstellt</button></div></div>
+<div class="ctl"><button type="button" id="trExam">🎲 Probeklausur: 6 zufällige Aufgaben</button><button type="button" id="trAll">Alle anzeigen</button><span class="note" id="trStat"></span></div>
+<div class="exs mx" id="trPool"><article class="ex tr-c" data-topic="2.1" data-src="claude"><h4>Globalverlauf ablesen <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = −0,5x⁶ + 3x⁵ − 7</p>
+<p class="task">Wohin geht f(x) für x → ±∞?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Nur der Summand mit dem höchsten Exponenten zählt.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Entscheidend: −0,5x⁶</div><div class="st">Zahl davor negativ, 6 gerade ⇒ beide Enden nach unten</div><div class="res">⇒ <span class="ans">x → ±∞: f(x) → −∞</span></div></div></div><p class="note">Die 3x⁵ spielt keine Rolle.</p></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.1" data-src="claude"><h4>Waagerechte Asymptote <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = [[6x³ − x//2x³ + 5x² + 1]]</p>
+<p class="task">Bestimme die waagerechte Asymptote.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Vergleiche Zählergrad und Nennergrad.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">n = m = 3</div><div class="st">Zahlen vor x³: oben 6, unten 2</div><div class="st">y = [[6//2]]</div><div class="res">⇒ <span class="ans">y = 3</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.1" data-src="claude"><h4>Schräge Asymptote und Lage <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = [[x² + 3x + 1//x + 1]]</p>
+<p class="task">Bestimme die schräge Asymptote. Liegt der Graph oberhalb oder unterhalb?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Polynomdivision (x² + 3x + 1) : (x + 1).</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">(x² + 3x + 1) : (x + 1) = x + 2, Rest −1</div><div class="st">f(x) = x + 2 − [[1//x + 1]]</div><div class="res">⇒ <span class="ans">Asymptote y = x + 2</span></div></div></div><div class="srow"><span class="slab">rechts</span><div><div class="st">−[[1//x + 1]] ist negativ</div><div class="res">⇒ <span class="ans">unterhalb</span></div></div></div><div class="srow"><span class="slab">links</span><div><div class="st">−[[1//x + 1]] ist positiv</div><div class="res">⇒ <span class="ans">oberhalb</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.1" data-src="claude"><h4>Exponentialfunktion <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = 3 − 2 · e^(−x)</p>
+<p class="task">Wohin geht f(x) für x → ±∞? Gibt es eine Asymptote?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Was macht e^(−x) für große und für sehr negative x?</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">rechts</span><div><div class="st">e^(−x) → 0, also f(x) → 3</div><div class="res">⇒ <span class="ans">Asymptote y = 3 (nur rechts)</span></div></div></div><div class="srow"><span class="slab">links</span><div><div class="st">e^(−x) wird riesig</div><div class="res">⇒ <span class="ans">f(x) → −∞</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.2" data-src="claude"><h4>Zwei Lücken <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = [[x² − 4//x² − x − 2]]</p>
+<p class="task">Untersuche alle Definitionslücken.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Faktorisieren: Zähler (x − 2)(x + 2), Nenner (x − 2)(x + 1).</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f(x) = [[(x − 2)(x + 2)//(x − 2)(x + 1)]] = [[x + 2//x + 1]] für x ≠ 2</div></div></div><div class="srow"><span class="slab">x = 2</span><div><div class="st">(x − 2) kürzt sich weg</div><div class="st">Einsetzen: [[2 + 2//2 + 1]] = [[4//3]]</div><div class="res">⇒ <span class="ans">hebbare Lücke, Grenzwert [[4//3]]</span></div></div></div><div class="srow"><span class="slab">x = −1</span><div><div class="st">(x + 1) bleibt, Zähler bei −1 ist 1 &gt; 0</div><div class="st">links: Nenner negativ, rechts: positiv</div><div class="res">⇒ <span class="ans">Polstelle mit VZW: links −∞, rechts +∞</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.2" data-src="claude"><h4>Grenzwert durch Kürzen <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">lim<sub>x→1</sub> [[x³ − 1//x − 1]]</p>
+<p class="task">Berechne den Grenzwert.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Einsetzen ergibt 0/0. Es gilt x³ − 1 = (x − 1)(x² + x + 1).</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Kürzen: [[(x − 1)(x² + x + 1)//x − 1]] = x² + x + 1</div><div class="st">Einsetzen: 1 + 1 + 1</div><div class="res">⇒ <span class="ans">3</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.2" data-src="claude"><h4>Grenzwertsätze <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">lim<sub>x→0</sub> [[eˣ + cos(x)//x² + 2]]</p>
+<p class="task">Berechne den Grenzwert.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Der Nenner geht nicht gegen 0 – also einfach einsetzen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Zähler: e⁰ + cos(0) = 1 + 1 = 2</div><div class="st">Nenner: 0 + 2 = 2</div><div class="res">⇒ <span class="ans">1</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.2" data-src="claude"><h4>Parameter für Stetigkeit <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = <span class="pw"><span>x² + a</span><span>für x ≤ 1</span><span>3x − 1</span><span>für x &gt; 1</span></span></p>
+<p class="task">Für welches a ist f stetig?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Beide Teile bei x = 1 ausrechnen und gleichsetzen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">links: 1 + a</div><div class="st">rechts: 3 · 1 − 1 = 2</div><div class="st">1 + a = 2</div><div class="res">⇒ <span class="ans">a = 1</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.2" data-src="claude"><h4>Stetig und differenzierbar? <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = <span class="pw"><span>x²</span><span>für x ≤ 1</span><span>2x − 1</span><span>für x &gt; 1</span></span></p>
+<p class="task">Ist f an der Stelle 1 stetig? Ist f dort differenzierbar?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Erst die Werte vergleichen, dann die Steigungen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">stetig?</span><div><div class="st">links: 1² = 1, rechts: 2 · 1 − 1 = 1</div><div class="res">⇒ <span class="ans">ja</span></div></div></div><div class="srow"><span class="slab">differenzierbar?</span><div><div class="st">Steigung links: (x²)′ = 2x, bei 1 also 2</div><div class="st">Steigung rechts: 2</div><div class="res">⇒ <span class="ans">ja</span></div></div></div><p class="note">Die Gerade ist genau die Tangente an die Parabel bei x = 1.</p></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.2" data-src="claude"><h4>Differenzenquotient <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = |x − 2|</p>
+<p class="task">Zeige mit dem Differenzenquotienten: f ist an der Stelle 2 nicht differenzierbar.</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>f(2 + h) = |h|. Unterscheide h &gt; 0 und h &lt; 0.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">[[f(2 + h) − f(2)//h]] = [[|h|//h]]</div></div></div><div class="srow"><span class="slab">h &gt; 0</span><div><div class="st">[[h//h]]</div><div class="res">⇒ <span class="ans">1</span></div></div></div><div class="srow"><span class="slab">h &lt; 0</span><div><div class="st">[[−h//h]]</div><div class="res">⇒ <span class="ans">−1</span></div></div></div><div class="srow nolab"><div><div class="st">1 ≠ −1: Knick</div><div class="res">⇒ <span class="ans">nicht differenzierbar</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.3" data-src="claude"><h4>Symmetrie erkennen <small class="by-claude">von Claude erstellt</small></h4>
+<p class="task">Welche Symmetrie hat der Graph?</p>
+<ol class="parts">
+<li class=""><b>a)</b><span>f(x) = x⁴ − 3x² + 2</span></li>
+<li class=""><b>b)</b><span>f(x) = 2x³ − x</span></li>
+<li class=""><b>c)</b><span>f(x) = x³ + x²</span></li>
+<li class=""><b>d)</b><span>f(x) = x² · sin(x)</span></li>
+</ol>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Bei Polynomen auf die Exponenten schauen. Bei d) −x einsetzen.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow"><span class="slab">a)</span><div><div class="st">nur gerade Exponenten (auch 2 = 2x⁰)</div><div class="res">⇒ <span class="ans">y-Achse</span></div></div></div><div class="srow"><span class="slab">b)</span><div><div class="st">nur ungerade Exponenten</div><div class="res">⇒ <span class="ans">Ursprung</span></div></div></div><div class="srow"><span class="slab">c)</span><div><div class="st">gerade und ungerade gemischt</div><div class="res">⇒ <span class="ans">keine</span></div></div></div><div class="srow"><span class="slab">d)</span><div><div class="st">f(−x) = (−x)² · sin(−x) = −x² · sin(x) = −f(x)</div><div class="res">⇒ <span class="ans">Ursprung</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.3" data-src="claude"><h4>Symmetrie mit Parameter <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = x³ + (a − 2)x² + x</p>
+<p class="task">Für welches a ist der Graph punktsymmetrisch zum Ursprung?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>Der Summand mit x² stört – wann verschwindet er?</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Punktsymmetrisch heißt: nur ungerade Exponenten</div><div class="st">also muss a − 2 = 0 sein</div><div class="res">⇒ <span class="ans">a = 2 (dann f(x) = x³ + x)</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.4" data-src="claude"><h4>Monotonie-Intervalle <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = x³ − 3x² + 1</p>
+<p class="task">Wo steigt f, wo fällt f?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>f′(x) = 3x² − 6x = 3x(x − 2).</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">Nullstellen von f′: 0 und 2</div><div class="st">Testwerte: f′(−1) = 9, f′(1) = −3, f′(3) = 9</div><div class="res">⇒ <span class="ans">steigt für x &lt; 0 und x &gt; 2<br>fällt für 0 &lt; x &lt; 2</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.4" data-src="claude"><h4>Mit Lücke <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = x + [[1//x]]   (x ≠ 0)</p>
+<p class="task">Wo steigt f, wo fällt f?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>f′(x) = 1 − [[1//x²]]. Achtung: Die Lücke bei 0 trennt die Intervalle.</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f′(x) = [[x² − 1//x²]], Nullstellen −1 und 1, dazu die Lücke 0</div><div class="st">Testwerte: f′(−2) = [[3//4]], f′(−0,5) = −3, f′(0,5) = −3, f′(2) = [[3//4]]</div><div class="res">⇒ <span class="ans">steigt für x &lt; −1 und x &gt; 1<br>fällt auf −1 &lt; x &lt; 0 und auf 0 &lt; x &lt; 1</span></div></div></div><p class="note">Nicht „fällt auf −1 &lt; x &lt; 1“ schreiben – bei 0 ist f nicht definiert.</p></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article>
+<article class="ex tr-c" data-topic="2.4" data-src="claude"><h4>e-Funktion <small class="by-claude">von Claude erstellt</small></h4>
+<p class="given">f(x) = eˣ − x</p>
+<p class="task">Wo steigt f, wo fällt f?</p>
+<details class="tip"><summary>Tipp</summary><div class="sol"><p>f′(x) = eˣ − 1. Wann ist eˣ größer als 1?</p></div></details>
+<details><summary>Lösung zeigen</summary><div class="sol"><div class="srow nolab"><div><div class="st">f′(x) = 0 ⇔ eˣ = 1 ⇔ x = 0</div><div class="st">f′(−1) = e^(−1) − 1 &lt; 0,  f′(1) = e − 1 &gt; 0</div><div class="res">⇒ <span class="ans">fällt für x &lt; 0, steigt für x &gt; 0</span></div></div></div></div></details><button type="button" class="tr-done" aria-pressed="false">Kann ich ✓</button></article></div>
+</div></section>
+
+<!-- ========== Spickzettel ========== -->
+<section class="band" id="spick"><div class="wrap">
+<div class="head"><h2>Spickzettel</h2></div>
+<div class="scroll mx"><table class="cheat stack">
+<thead><tr><th>Thema</th><th>Frage</th><th>Werkzeug</th></tr></thead>
+<tbody>
+<tr><td>Globalverlauf</td><td>f(x) für x → ±∞?</td><td>Nur aₙxⁿ zählt: Vorzeichen von aₙ, n gerade/ungerade</td></tr>
+<tr><td>Waagerechte Asymptote</td><td>Nähert sich f einer Zahl?</td><td>n &lt; m ⇒ y = 0; n = m ⇒ y = [[aₙ//bₘ]]; bˣ → 0 auf einer Seite</td></tr>
+<tr><td>Schräge Asymptote <span class="lk">LK</span></td><td>n = m + 1?</td><td>Polynomdivision, ganzrationaler Teil = Asymptote</td></tr>
+<tr><td>Definitionslücke</td><td>Was passiert bei x₀?</td><td>Faktorisieren, kürzen: hebbar / Pol mit VZW (k ungerade) / ohne VZW (k gerade) / Sprung (Betrag)</td></tr>
+<tr><td>Grenzwertsätze</td><td>Zusammengesetzter Term?</td><td>Einzeln ausrechnen, beim Quotienten Nenner ≠ 0</td></tr>
+<tr><td>Stetigkeit</td><td>Sprung oder Loch?</td><td>linker Grenzwert = rechter Grenzwert = f(x₀)</td></tr>
+<tr><td>Differenzierbarkeit <span class="lk">LK</span></td><td>Knick?</td><td>Differenzenquotient für h &lt; 0 und h &gt; 0 vergleichen</td></tr>
+<tr><td>Symmetrie</td><td>Spiegelbild?</td><td>f(−x) = f(x) ⇒ y-Achse; f(−x) = −f(x) ⇒ Ursprung</td></tr>
+<tr><td>Monotonie</td><td>Wo steigt/fällt f?</td><td>f′ bilden, Nullstellen, Vorzeichentabelle mit Testwerten</td></tr>
+</tbody></table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Grundlage: Schulbuch Kapitel 2.1 bis 2.4 (S. 64 bis 88) und das Übungsblatt „Übungen 2, LK 11“. Die Graphen werden live im Browser berechnet.</p>
+</div></footer>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const M=s=>s.replace(/\[\[(.+?)\/\/(.+?)\]\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^\(([^)]*)\)/g,'<sup>$1</sup>').replace(/\^([0-9a-z]+)/g,'<sup>$1</sup>');
+document.querySelectorAll('.mx, .m').forEach(e=>{e.innerHTML=M(e.innerHTML)});
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),n=r/p;return (n<1.5?1:n<3.5?2:n<7.5?5:10)*p};
+const fmt=(v,d=3)=>{if(v===Infinity)return '∞';if(v===-Infinity)return '−∞';if(!isFinite(v))return 'nicht def.';if(Math.abs(v)<1e-12)v=0;return v.toLocaleString('de-DE',{maximumFractionDigits:d}).replace('-','−')};
+const figs=[];
+const ro=new ResizeObserver(es=>{for(const e of es){const f=figs.find(q=>q.el===e.target);if(f)f.draw()}});
+const fig=(id,draw)=>{const el=$(id),s=el.querySelector('svg'),o={el,draw:()=>draw(s)};figs.push(o);ro.observe(el);return o};
+
+function path(f,br,x0,x1,y0,y1,X,Y,W){
+  const N=Math.max(300,Math.round(W*1.6)),sp=y1-y0,lo=y0-sp,hi=y1+sp;let d='',pen=false,prev=null,px=null;
+  for(let i=0;i<=N;i++){
+    const x=x0+(x1-x0)*i/N,y=f(x);
+    if(px!==null&&br.some(b=>(px<b&&x>=b)||(px<=b&&x>b))){pen=false;prev=null}
+    px=x;
+    if(!isFinite(y)){pen=false;prev=null;continue}
+    const yc=Math.max(lo,Math.min(hi,y));
+    if(pen&&Math.abs(yc-prev)>=sp*1.2)pen=false;
+    if(pen&&yc===prev&&(yc===lo||yc===hi))continue;
+    d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(yc).toFixed(1);pen=true;prev=yc;
+  }
+  return d;
+}
+function plot(s,o){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const [x0,x1]=o.x,[y0,y1]=o.y;
+  const X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+  const lx=nice((x1-x0)*72/W),ly=nice((y1-y0)*46/H);
+  let h='';
+  for(let i=Math.ceil(x0/lx*2);i*lx/2<=x1+1e-9;i++){const v=X(i*lx/2);h+=`<line class="gr" x1="${v}" x2="${v}" y1="0" y2="${H}"/>`}
+  for(let i=Math.ceil(y0/ly*2);i*ly/2<=y1+1e-9;i++){const v=Y(i*ly/2);h+=`<line class="gr" y1="${v}" y2="${v}" x1="0" x2="${W}"/>`}
+  const ax=Math.min(Math.max(Y(0),0),H),ay=Math.min(Math.max(X(0),0),W);
+  if(y0<=0&&y1>=0)h+=`<line class="ax" x1="0" x2="${W}" y1="${ax}" y2="${ax}"/>`;
+  if(x0<=0&&x1>=0)h+=`<line class="ax" y1="0" y2="${H}" x1="${ay}" x2="${ay}"/>`;
+  const ty=ax>H-22?ax-8:ax+18;
+  for(let i=Math.ceil(x0/lx);i*lx<=x1+1e-9;i++){if(!i)continue;const p=X(i*lx);if(p<16||p>W-16)continue;h+=`<text class="tk" x="${p}" y="${ty}" text-anchor="middle">${fmt(i*lx)}</text>`}
+  const left=ay>40,tx=left?ay-7:ay+7;
+  for(let i=Math.ceil(y0/ly);i*ly<=y1+1e-9;i++){if(!i)continue;const p=Y(i*ly);if(p<12||p>H-12)continue;h+=`<text class="tk" x="${tx}" y="${p+4}" text-anchor="${left?'end':'start'}">${fmt(i*ly)}</text>`}
+  (o.hl||[]).forEach(l=>{h+=`<line class="${l.c||'ca'}" x1="0" x2="${W}" y1="${Y(l.y)}" y2="${Y(l.y)}"/>`});
+  (o.vl||[]).forEach(l=>{h+=`<line class="${l.c||'cv'}" y1="0" y2="${H}" x1="${X(l.x)}" x2="${X(l.x)}"/>`});
+  (o.seg||[]).forEach(q=>{h+=`<line class="${q.c||'cs'}" x1="${X(q.a[0])}" y1="${Y(q.a[1])}" x2="${X(q.b[0])}" y2="${Y(q.b[1])}"/>`});
+  (o.f||[]).forEach(c=>{h+=`<path class="${c.c||'cf'}" d="${path(c.f,c.br||[],x0,x1,y0,y1,X,Y,W)}"/>`});
+  (o.p||[]).forEach(q=>{if(!isFinite(q.y))return;h+=`<circle class="${q.o?'po':'pf'} ${q.c||''}" cx="${X(q.x)}" cy="${Y(q.y)}" r="${q.r||5.5}"/>`});
+  (o.t||[]).forEach(q=>{h+=`<text class="lb ${q.c||''}" x="${X(q.x)+(q.dx||0)}" y="${Y(q.y)+(q.dy||0)}" text-anchor="${q.a||'start'}">${q.s}</text>`});
+  s.innerHTML=h;
+}
+const yRange=(fs,x0,x1,pad=.12,cap=1e3)=>{let lo=Infinity,hi=-Infinity;for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;for(const f of fs){const y=f(x);if(isFinite(y)&&Math.abs(y)<cap){lo=Math.min(lo,y);hi=Math.max(hi,y)}}}if(!isFinite(lo)){lo=-1;hi=1}if(hi-lo<1e-6){lo-=1;hi+=1}const p=(hi-lo)*pad;return [lo-p,hi+p]};
+const segBtns=(id,list,cb,i0=0)=>{const box=$(id);box.innerHTML=list.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===i0}">${p.b}</button>`).join('');box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b));cb(+b.dataset.i)})};
+const SUP=['','','²','³','⁴','⁵','⁶'];
+const rd=items=>items.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+
+/* ---------- hero ---------- */
+fig('heroFig',s=>{
+  const W=s.clientWidth,H=s.clientHeight,nar=W<560,x1=nar?4.6:7.5,y1=6;
+  const f=x=>x+1/x;
+  plot(s,{x:[-x1,x1],y:[-y1,y1],
+    f:[{f:x=>x,c:'cg'},{f:x=>Math.abs(x)>=1?f(x):NaN},{f:x=>Math.abs(x)<=1&&x!==0?f(x):NaN,c:'cr',br:[0]}],
+    seg:[{a:[2.5,f(2.5)],b:[-2.5,-f(2.5)],c:'cs'}],
+    p:[{x:2.5,y:f(2.5)},{x:-2.5,y:-f(2.5)},{x:0,y:0,r:3.5,c:'r'}],
+    t:[nar?{x:-x1+.2,y:-x1+3.4,s:'Asymptote y = x',c:'m'}:{x:x1-.2,y:x1-1.9,s:'Asymptote y = x',a:'end',c:'m'},
+       {x:.32,y:5.2,s:'Polstelle bei x = 0',c:'r'},
+       {x:-.3,y:3.3,s:'fallend',a:'end',c:'r'},
+       {x:nar?2.6:3.4,y:nar?1:1.6,s:'steigend',a:'middle',c:'b'},
+       {x:2.5,y:f(2.5),s:'P',dx:10,dy:-8,c:'b'},{x:-2.5,y:-f(2.5),s:'P′',dx:10,dy:20,c:'b'}]});
+});
+
+/* ---------- W1 Globalverlauf ---------- */
+{
+  let a=1,n=3;
+  const nb=[1,2,3,4,5,6].map(k=>({b:'n = '+k}));
+  segBtns('w1n',nb,i=>{n=i+1;up()},2);
+  const caseTxt=[['aₙ > 0, n gerade','links +∞, rechts +∞'],['aₙ > 0, n ungerade','links −∞, rechts +∞'],['aₙ < 0, n gerade','links −∞, rechts −∞'],['aₙ < 0, n ungerade','links +∞, rechts −∞']];
+  const low=x=>n>=2?-3*x**(n-1)+2:2;
+  const F=x=>a*x**n+low(x);
+  const f1=fig('w1fig',s=>{
+    const z=+$('w1z').value,R=2+z*z/40;
+    const yr=yRange([F],-R,R,.1,Infinity);const Y=Math.max(Math.abs(yr[0]),Math.abs(yr[1]),2);
+    plot(s,{x:[-R,R],y:[-Y,Y],f:[{f:x=>a*x**n,c:'ca'},{f:F}]});
+  });
+  function up(){
+    if(+$('w1a').value===0)$('w1a').value=.5;
+    a=+$('w1a').value;$('w1av').textContent=fmt(a,1);
+    const xn='x'+SUP[n];
+    $('w1term').innerHTML=`f(x) = ${a===1?'':a===-1?'−':fmt(a,1)}${xn}`+(n>=2?` − 3x${SUP[n-1]} + 2`:' + 2');
+    const k=(a>0?0:2)+(n%2?1:0);
+    $('w1cases').innerHTML=caseTxt.map((c,i)=>`<div class="${i===k?'on':''}"><b>${c[0]}</b>${c[1]}</div>`).join('');
+    f1.draw();
+  }
+  $('w1a').addEventListener('input',up);$('w1z').addEventListener('input',()=>f1.draw());
+  up();
+}
+
+/* ---------- W2 Asymptoten ---------- */
+{
+  const P=[
+    {b:'n < m',t:'f(x) = [[3x//x² − 5]]',f:x=>3*x/(x*x-5),a:()=>0,x:[-8,8],y:[-4,4],vl:[-Math.sqrt(5),Math.sqrt(5)],v:'n = 1 < m = 2 ⇒ waagerechte Asymptote y = 0'},
+    {b:'n = m',t:'f(x) = [[6x³//3x³ + 4]]',f:x=>6*x**3/(3*x**3+4),a:()=>2,x:[-8,8],y:[-4,6],vl:[-Math.cbrt(4/3)],v:'n = m = 3 ⇒ y = [[6//3]] = 2'},
+    {b:'n = m (negativ)',t:'f(x) = [[5x² + 3x + 1//4 − 2x²]]',f:x=>(5*x*x+3*x+1)/(4-2*x*x),a:()=>-2.5,x:[-8,8],y:[-8,4],vl:[-Math.SQRT2,Math.SQRT2],v:'n = m = 2 ⇒ y = [[5//−2]] = −2,5'},
+    {b:'Exponential',t:'f(x) = (½)^x + [[3//2]]',f:x=>.5**x+1.5,a:()=>1.5,x:[-4,8],y:[-1,7],v:'x → +∞: (½)^x → 0 ⇒ y = 1,5 (nur rechts). Links: f(x) → ∞'},
+    {b:'n = m + 1',t:'f(x) = [[6x² + 5x//3x + 4]]',f:x=>(6*x*x+5*x)/(3*x+4),a:x=>2*x-1,x:[-10,10],y:[-14,14],vl:[-4/3],v:'n = m + 1 ⇒ schräge Asymptote y = 2x − 1 (Polynomdivision, nächster Abschnitt)'},
+    {b:'n > m + 1',t:'f(x) = [[x³ + 1//x]]',f:x=>(x**3+1)/x,a:null,x:[-5,5],y:[-8,24],vl:[0],v:'n = 3 > m + 1 = 2 ⇒ keine Asymptote, f verhält sich für große |x| wie x²',no:1}
+  ];
+  const XS=[0.5,1,2,5,10,20,50,100,1000];
+  let k=0;
+  const f2=fig('w2fig',s=>{const p=P[k],x=XS[+$('w2x').value];
+    plot(s,{x:p.x,y:p.y,vl:(p.vl||[]).map(v=>({x:v})),f:[...(p.a?[{f:p.a,c:'ca'}]:[]),{f:p.f,br:p.vl||[]}],p:x<=p.x[1]?[{x,y:p.f(x)}]:[]})});
+  segBtns('w2p',P,i=>{k=i;up()});
+  function up(){const p=P[k],x=XS[+$('w2x').value];
+    $('w2term').innerHTML=M(p.t);$('w2xv').textContent=fmt(x);
+    const fx=p.f(x),ax=p.a?p.a(x):NaN;
+    $('w2read').innerHTML=rd([['f(x)',fmt(fx,5)],['Asymptote bei x',p.a?fmt(ax,5):'—'],['Abstand',p.a?fmt(Math.abs(fx-ax),5):'—']]);
+    const v=$('w2v');v.innerHTML=M(p.v);v.className='verdict '+(p.no?'no':'ok');
+    f2.draw();}
+  $('w2x').addEventListener('input',up);up();
+}
+
+/* ---------- W3 Polynomdivision ---------- */
+{
+  const E=[
+    {b:'(6x² + 5x) : (3x + 4)',head:' (6x² + 5x) : (3x + 4) = ',
+     L:[[1,'−(6x² + 8x)'],[1,' ──────────'],[1,'       −3x'],[2,'     −(−3x − 4)'],[2,'     ──────────'],[2,'             4']],
+     R:['','2x','2x − 1','2x − 1 + 4/(3x + 4)'],
+     N:['Starte mit den höchsten Potenzen: 6x² : 3x = 2x.','2x · (3x + 4) = 6x² + 8x abziehen. Übrig bleibt −3x.','−3x : 3x = −1. Dann −1 · (3x + 4) = −3x − 4 abziehen. Rest: 4.','Fertig: f(x) = 2x − 1 + [[4//3x + 4]]. Der Bruch geht gegen 0, also ist <b>y = 2x − 1</b> die Asymptote.'],
+     f:()=>x=>(6*x*x+5*x)/(3*x+4),as:()=>x=>2*x-1,pole:-4/3,x:[-10,10],y:[-14,14]},
+    {b:'(2x² − x + a) : (x − 1)',head:' (2x² − x + a) : (x − 1) = ',
+     L:[[1,'−(2x² − 2x)'],[1,' ──────────'],[1,'        x + a'],[2,'      −(x − 1)'],[2,'      ────────'],[2,'            a + 1']],
+     R:['','2x','2x + 1','2x + 1 + (a + 1)/(x − 1)'],
+     N:['Höchste Potenzen: 2x² : x = 2x.','2x · (x − 1) = 2x² − 2x abziehen. Übrig: x + a.','x : x = 1. Dann 1 · (x − 1) abziehen. Rest: a + 1.','Asymptote <b>y = 2x + 1</b>, egal welches a. Der Rest a + 1 entscheidet nur, ob der Graph für x → +∞ oberhalb (a &gt; −1) oder unterhalb (a &lt; −1) liegt. Schieb den Regler!'],
+     f:a=>x=>(2*x*x-x+a)/(x-1),as:()=>x=>2*x+1,pole:1,x:[-8,8],y:[-14,18]}
+  ];
+  let k=0,st=0;
+  const f3=fig('w3fig',s=>{const e=E[k],a=+$('w3a').value;
+    plot(s,{x:e.x,y:e.y,vl:[{x:e.pole}],f:[{f:e.as(),c:'ca'},{f:e.f(a),br:[e.pole]}],p:(k===1&&a===-1)?[{x:1,y:3,o:1}]:[]})});
+  segBtns('w3p',E,i=>{k=i;st=0;up()});
+  function up(){const e=E[k];
+    $('w3pre').innerHTML=`${e.head}<span class="new">${e.R[st]}</span>\n`+e.L.filter(l=>l[0]<=st).map(l=>l[0]===st?`<span class="new">${l[1]}</span>`:l[1]).join('\n');
+    $('w3note').innerHTML=M(e.N[st]);$('w3step').textContent=`Schritt ${st+1} von 4`;
+    $('w3back').disabled=st===0;$('w3next').disabled=st===3;
+    $('w3arow').style.display=k===1?'flex':'none';$('w3av').textContent=fmt(+$('w3a').value);
+    f3.draw();}
+  $('w3next').addEventListener('click',()=>{if(st<3){st++;up()}});
+  $('w3back').addEventListener('click',()=>{if(st>0){st--;up()}});
+  $('w3a').addEventListener('input',up);up();
+}
+
+/* ---------- W4 Annäherung an x0 ---------- */
+{
+  const P=[
+    {b:'Pol mit VZW',t:'f(x) = [[1//1 − x³]], x₀ = 1',f:x=>1/(1-x**3),x0:1,x:[-3,4],y:[-6,6],v:'Polstelle mit Vorzeichenwechsel: links → +∞, rechts → −∞. Zähler 1 > 0, der Nenner 1 − x³ ist links positiv und rechts negativ.'},
+    {b:'Pol ohne VZW',t:'f(x) = [[1//(x − 1)²]], x₀ = 1',f:x=>1/(x-1)**2,x0:1,x:[-3,5],y:[-2,8],v:'Polstelle ohne Vorzeichenwechsel: beide Seiten → +∞, denn das Quadrat im Nenner ist immer positiv.'},
+    {b:'hebbar',t:'f(x) = [[x² − 9//x − 3]], x₀ = 3',f:x=>(x*x-9)/(x-3),x0:3,x:[-3,7],y:[-1,11],hole:6,v:'Hebbare Lücke: [[(x − 3)(x + 3)//x − 3]] = x + 3, beide Seiten → 6. Grenzwert existiert: lim f(x) = 6.'},
+    {b:'Sprung',t:'f(x) = [[x//|x|]], x₀ = 0',f:x=>x/Math.abs(x),x0:0,x:[-4,4],y:[-3,3],jump:[-1,1],v:'Lücke mit Sprung: links → −1, rechts → +1. Links ≠ rechts, also kein Grenzwert.'},
+    {b:'Blatt 1b',t:'f(x) = [[−x² + 16//x − 3]], x₀ = 3',f:x=>(16-x*x)/(x-3),x0:3,x:[-2,8],y:[-30,30],v:'Polstelle mit VZW: Zähler bei 3 ist 7 > 0, Nenner links negativ ⇒ −∞, rechts positiv ⇒ +∞.'}
+  ];
+  let k=0;
+  const H=()=>10**(-$('w4h').value/10);
+  const f4=fig('w4fig',s=>{const p=P[k],h=H();
+    const pts=[{x:p.x0-h,y:p.f(p.x0-h),c:'r'},{x:p.x0+h,y:p.f(p.x0+h)}];
+    if(p.hole!==undefined)pts.unshift({x:p.x0,y:p.hole,o:1});
+    if(p.jump)pts.unshift({x:p.x0,y:p.jump[0],o:1},{x:p.x0,y:p.jump[1],o:1});
+    plot(s,{x:p.x,y:p.y,vl:[{x:p.x0}],f:[{f:p.f,br:[p.x0]}],p:pts,t:[{x:p.x0,y:p.y[1],s:'x₀ = '+fmt(p.x0),dx:6,dy:20,c:'m'}]})});
+  segBtns('w4p',P,i=>{k=i;up()});
+  function up(){const p=P[k],h=H();
+    $('w4term').innerHTML=M(p.t);$('w4hv').textContent=fmt(h,4);
+    $('w4read').innerHTML=rd([['links: f(x₀ − h)',fmt(p.f(p.x0-h),4)],['rechts: f(x₀ + h)',fmt(p.f(p.x0+h),4)]])+
+      [0.1,0.01,0.001].map(q=>`<div><small>h = ${fmt(q)}</small><b>${fmt(p.f(p.x0-q),3)} | ${fmt(p.f(p.x0+q),3)}</b></div>`).join('');
+    $('w4v').innerHTML=M(p.v);f4.draw();}
+  $('w4h').addEventListener('input',up);up();
+}
+
+/* ---------- W5 Stetigkeit mit Parameter ---------- */
+{
+  const P=[
+    {b:'Blatt A1a',p:'a',t:'f(x) = 2x + 1 für x < 2;  x + a für x ≥ 2',L:(x,a)=>2*x+1,R:(x,a)=>x+a,x0:2,x:[-1,5],y:[-4,12],sol:3},
+    {b:'Blatt A1b',p:'a',t:'f(x) = x² − 2x + 1 für x < 3;  x² + a für x ≥ 3',L:(x,a)=>x*x-2*x+1,R:(x,a)=>x*x+a,x0:3,x:[0,5],y:[-10,26],sol:-5},
+    {b:'Buch A12a',p:'t',t:'f(x) = x² für x < 1;  2x − t für x ≥ 1',L:(x,a)=>x*x,R:(x,a)=>2*x-a,x0:1,x:[-2,4],y:[-8,8],sol:1},
+    {b:'Buch A12b',p:'t',t:'f(x) = t · x + 5 für x < −2;  x³ für x ≥ −2',L:(x,a)=>a*x+5,R:(x,a)=>x**3,x0:-2,x:[-4,1.5],y:[-20,14],sol:6.5}
+  ];
+  let k=0;
+  const f5=fig('w5fig',s=>{const p=P[k],a=+$('w5a').value,l=p.L(p.x0,a),r=p.R(p.x0,a),ok=Math.abs(l-r)<1e-9;
+    plot(s,{x:p.x,y:p.y,vl:[{x:p.x0}],f:[{f:x=>x<p.x0?p.L(x,a):NaN},{f:x=>x>=p.x0?p.R(x,a):NaN}],
+      p:[ok?{x:p.x0,y:r}:{x:p.x0,y:l,o:1},{x:p.x0,y:r}]})});
+  segBtns('w5p',P,i=>{k=i;$('w5a').value=0;up()});
+  function up(){const p=P[k],a=+$('w5a').value,l=p.L(p.x0,a),r=p.R(p.x0,a),ok=Math.abs(l-r)<1e-9;
+    $('w5term').textContent=p.t;$('w5al').textContent=p.p+' =';$('w5av').textContent=fmt(a,1);
+    $('w5read').innerHTML=rd([['linker Grenzwert',fmt(l)],['f(x₀) = rechter Grenzwert',fmt(r)],['Sprung',fmt(Math.abs(l-r))]]);
+    const v=$('w5v');v.className='verdict '+(ok?'ok':'no');
+    v.textContent=ok?`Stetig bei x₀ = ${fmt(p.x0)}: ${p.p} = ${fmt(a,1)} schließt die Lücke.`:`Unstetig: Der Graph springt. Schieb ${p.p}, bis links und rechts zusammenpassen.`;
+    f5.draw();}
+  $('w5a').addEventListener('input',up);up();
+}
+
+/* ---------- W6 Differenzierbarkeit ---------- */
+{
+  const P=[
+    {b:'|x² − 1| bei 1',t:'f(x) = |x² − 1|, x₀ = 1',f:x=>Math.abs(x*x-1),x0:1,x:[-2.2,2.6],y:[-1,4],lim:[-2,2]},
+    {b:'x | x² bei 0',t:'f(x) = x für x < 0;  x² für x ≥ 0,  x₀ = 0',f:x=>x<0?x:x*x,x0:0,x:[-2,2],y:[-2,3],lim:[1,0]}
+  ];
+  let k=0;const H=()=>10**(-$('w6h').value/10);
+  const f6=fig('w6fig',s=>{const p=P[k],h=H(),y0=p.f(p.x0),mL=(y0-p.f(p.x0-h))/h,mR=(p.f(p.x0+h)-y0)/h,d=2.5;
+    plot(s,{x:p.x,y:p.y,seg:[{a:[p.x0-d,y0-mL*d],b:[p.x0,y0],c:'ct'},{a:[p.x0,y0],b:[p.x0+d,y0+mR*d],c:'ct'}],f:[{f:p.f}],
+      p:[{x:p.x0-h,y:p.f(p.x0-h),c:'r'},{x:p.x0+h,y:p.f(p.x0+h),c:'r'},{x:p.x0,y:y0}]})});
+  segBtns('w6p',P,i=>{k=i;up()});
+  function up(){const p=P[k],h=H(),y0=p.f(p.x0),mL=(y0-p.f(p.x0-h))/h,mR=(p.f(p.x0+h)-y0)/h;
+    $('w6term').textContent=p.t;$('w6hv').textContent=fmt(h,4);
+    $('w6read').innerHTML=rd([['Steigung links (h < 0)',fmt(mL,4)],['Steigung rechts (h > 0)',fmt(mR,4)]]);
+    $('w6v').textContent=`Für h → 0: links → ${fmt(p.lim[0])}, rechts → ${fmt(p.lim[1])}. Verschieden ⇒ Knick, nicht differenzierbar.`;
+    f6.draw();}
+  $('w6h').addEventListener('input',up);up();
+}
+
+/* ---------- W7 Symmetrie ---------- */
+{
+  const P=[{b:'½x⁴ − 2x² − 1',c:[-1,0,-2,0,.5,0]},{b:'x⁵ + 2x³ − 4x',c:[0,-4,0,2,0,1]},{b:'Mila: 2x³ + 2x + 1',c:[1,2,0,2,0,0]},{b:'x³ − x',c:[0,-1,0,1,0,0]}];
+  let c=P[0].c.slice();
+  $('w7c').innerHTML=[5,4,3,2,1,0].map(i=>`<div class="ctl" style="margin:0"><label for="w7c${i}" style="width:3.2em">${i===0?'x⁰':i===1?'x¹':'x'+SUP[i]}</label><input type="range" id="w7c${i}" min="-3" max="3" step="0.5" value="0"></div>`).join('');
+  const F=x=>c.reduce((s,a,i)=>s+a*x**i,0);
+  const f7=fig('w7fig',s=>{const x=+$('w7x').value,yr=yRange([F],-3,3,.12);const Y=Math.min(Math.max(Math.abs(yr[0]),Math.abs(yr[1]),3),40);
+    const ev=c.every((a,i)=>!a||i%2===0),od=c.every((a,i)=>!a||i%2===1);
+    plot(s,{x:[-3,3],y:[-Y,Y],f:[{f:F}],seg:[{a:[x,F(x)],b:[-x,F(-x)],c:'cs'}],
+      p:[{x,y:F(x)},{x:-x,y:F(-x),c:'r'}],t:[{x,y:F(x),s:'P',dx:9,dy:-8,c:'b'},{x:-x,y:F(-x),s:'Q',dx:-18,dy:-8,c:'r'}]});
+  });
+  function term(){let s='';for(let i=5;i>=0;i--){const a=c[i];if(!a)continue;const ab=Math.abs(a),co=(ab===1&&i>0)?'':fmt(ab,1);s+=(s?(a<0?' − ':' + '):(a<0?'−':''))+co+(i>0?'x'+(i>1?SUP[i]:''):'')}return 'f(x) = '+(s||'0')}
+  function up(){[0,1,2,3,4,5].forEach(i=>{c[i]=+$('w7c'+i).value});const x=+$('w7x').value;
+    $('w7term').textContent=term();
+    const fx=F(x),fm=F(-x),ev=c.every((a,i)=>!a||i%2===0),od=c.every((a,i)=>!a||i%2===1),z=c.every(a=>!a);
+    $('w7read').innerHTML=rd([['P: f(x)',fmt(fx)],['Q: f(−x)',fmt(fm)],['−f(x)',fmt(-fx)]]);
+    const v=$('w7v');
+    if(z){v.className='verdict';v.textContent='f(x) = 0 ist beides.'}
+    else if(ev){v.className='verdict ok';v.textContent='Nur gerade Exponenten ⇒ f(−x) = f(x): achsensymmetrisch zur y-Achse. P und Q liegen auf gleicher Höhe.'}
+    else if(od){v.className='verdict ok';v.textContent='Nur ungerade Exponenten ⇒ f(−x) = −f(x): punktsymmetrisch zum Ursprung. Die Strecke PQ geht durch (0 | 0).'}
+    else{v.className='verdict no';v.textContent='Gerade und ungerade Exponenten gemischt ⇒ keine Symmetrie zur y-Achse oder zum Ursprung.'}
+    f7.draw();}
+  const load=i=>{c=P[i].c.slice();c.forEach((a,j)=>{$('w7c'+j).value=a});up()};
+  segBtns('w7p',P,load);
+  $('w7c').addEventListener('input',()=>{$('w7p').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));up()});
+  $('w7x').addEventListener('input',up);load(0);
+}
+
+/* ---------- W8 Monotonie ---------- */
+{
+  const P=[
+    {b:'Clara',t:'f(x) = ¼x⁴ − x³ + 5',d:'f′(x) = x³ − 3x² = x²(x − 3)',f:x=>x**4/4-x**3+5,df:x=>x**3-3*x*x,z:[0,3],x:[-2,4.5],n:'Bei x = 0 ist f′ = 0, das Vorzeichen bleibt aber negativ: f fällt durch.'},
+    {b:'⅔x³ − 2x − 1',t:'f(x) = ⅔x³ − 2x − 1',d:'f′(x) = 2x² − 2 = 2(x − 1)(x + 1)',f:x=>2/3*x**3-2*x-1,df:x=>2*x*x-2,z:[-1,1],x:[-2.5,2.5]},
+    {b:'⅓x³ + ½x² − 6x − 3',t:'g(x) = ⅓x³ + ½x² − 6x − 3',d:'g′(x) = x² + x − 6 = (x + 3)(x − 2)',f:x=>x**3/3+x*x/2-6*x-3,df:x=>x*x+x-6,z:[-3,2],x:[-5.5,4.5]},
+    {b:'⅕x⁵ − ⁵⁄₃x³ + 4x + 1',t:'h(x) = ⅕x⁵ − ⁵⁄₃x³ + 4x + 1',d:'h′(x) = x⁴ − 5x² + 4 = (x² − 1)(x² − 4)',f:x=>x**5/5-5/3*x**3+4*x+1,df:x=>x**4-5*x*x+4,z:[-2,-1,1,2],x:[-2.6,2.6]},
+    {b:'¼x⁴ + x³ − 2x² + 1',t:'k(x) = ¼x⁴ + x³ − 2x² + 1',d:'k′(x) = x³ + 3x² − 4x = x(x + 4)(x − 1)',f:x=>x**4/4+x**3-2*x*x+1,df:x=>x**3+3*x*x-4*x,z:[-4,0,1],x:[-5.3,2]},
+    {b:'x³',t:'f(x) = x³',d:'f′(x) = 3x²',f:x=>x**3,df:x=>3*x*x,z:[0],x:[-2,2],n:'f′(0) = 0, trotzdem ist f auf ganz ℝ streng monoton steigend (Sattelpunkt).'}
+  ];
+  let k=0;
+  const X=()=>{const p=P[k];return p.x[0]+(p.x[1]-p.x[0])*$('w8x').value/400};
+  const ff=fig('w8f',s=>{const p=P[k],x=X(),y=yRange([p.f],p.x[0],p.x[1]),m=p.df(x),d=(p.x[1]-p.x[0])/8;
+    plot(s,{x:p.x,y,f:[{f:t=>p.df(t)>=0?p.f(t):NaN},{f:t=>p.df(t)<=0?p.f(t):NaN,c:'cr'}],seg:[{a:[x-d,p.f(x)-m*d],b:[x+d,p.f(x)+m*d],c:'ct'}],
+      vl:p.z.map(v=>({x:v})),p:[{x,y:p.f(x),c:m<0?'r':''}],t:[{x:p.x[0],y:y[1],s:'f',dx:10,dy:22,c:'b'}]})});
+  const fd=fig('w8d',s=>{const p=P[k],x=X(),y=yRange([p.df,()=>0],p.x[0],p.x[1]);
+    plot(s,{x:p.x,y,f:[{f:t=>p.df(t)>=0?p.df(t):NaN},{f:t=>p.df(t)<=0?p.df(t):NaN,c:'cr'}],vl:p.z.map(v=>({x:v})),
+      p:[...p.z.map(v=>({x:v,y:0,r:4})),{x,y:p.df(x),c:p.df(x)<0?'r':''}],t:[{x:p.x[0],y:y[1],s:'f′',dx:10,dy:22,c:'m'}]})});
+  segBtns('w8p',P,i=>{k=i;up()});
+  function up(){const p=P[k],x=X(),m=p.df(x);
+    $('w8term').innerHTML=p.t+'<br><span style="font-size:17px">'+p.d+'</span>';$('w8xv').textContent=fmt(x,2);
+    const v=$('w8v');v.className='verdict '+(m>1e-9?'ok':m<-1e-9?'no':'');
+    v.textContent=`f′(${fmt(x,2)}) = ${fmt(m,2)} `+(m>1e-9?'> 0 ⇒ f steigt hier':m<-1e-9?'< 0 ⇒ f fällt hier':'= 0 ⇒ waagerechte Tangente');
+    const z=p.z,iv=[];for(let i=0;i<=z.length;i++){const a=i?z[i-1]:-Infinity,b=i<z.length?z[i]:Infinity;const t=i===0?b-1:i===z.length?a+1:(a+b)/2;iv.push([a,b,t])}
+    const ivs=(a,b)=>a===-Infinity?`x < ${fmt(b)}`:b===Infinity?`x > ${fmt(a)}`:`${fmt(a)} < x < ${fmt(b)}`;
+    $('w8t').innerHTML=(p.n?`<caption style="caption-side:bottom;text-align:left;padding-top:8px;color:var(--mut);font-size:15px">${p.n}</caption>`:'')+'<thead><tr><th>Intervall</th><th>Testwert</th><th>f′(Testwert)</th><th>f ist</th></tr></thead><tbody>'+
+      iv.map(([a,b,t])=>{const s=p.df(t);return `<tr><td data-l="Intervall">${ivs(a,b)}</td><td class="n" data-l="Testwert">${fmt(t,2)}</td><td class="n" data-l="f′(Testwert)">${fmt(s,2)} ${s>0?'> 0':'< 0'}</td><td data-l="f ist" class="${s>0?'up':'dn'}">${s>0?'streng monoton steigend':'streng monoton fallend'}</td></tr>`}).join('')+'</tbody>';
+    ff.draw();fd.draw();}
+  $('w8x').addEventListener('input',up);up();
+}
+}
+</script>
+
+<script>
+/* ---------- Videos: Kapitel, gesehen-Status ---------- */
+(function(){
+  const KEY='funktionsuntersuchungen-videos';
+  let seen={};try{seen=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}};
+  function render(){
+    document.querySelectorAll('.vcard').forEach(c=>c.classList.toggle('done',!!seen[c.dataset.v]));
+    document.querySelectorAll('.vblock').forEach(b=>{const btn=b.querySelector('.vseen'),on=!!seen[b.dataset.v];btn.setAttribute('aria-pressed',on);btn.textContent=on?'✓ Angesehen':'Als angesehen markieren'});
+    const n=Object.keys(seen).filter(k=>seen[k]).length,p=document.getElementById('vprog');if(p)p.textContent=n+' von 9 Videos angesehen';
+  }
+  document.querySelectorAll('.vblock').forEach(b=>{
+    const v=b.querySelector('video'),chips=[...b.querySelectorAll('.vchaps button')];
+    chips.forEach(c=>c.addEventListener('click',()=>{v.currentTime=parseFloat(c.dataset.t);const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}));
+    v.addEventListener('timeupdate',()=>{let i=0;chips.forEach((c,j)=>{if(v.currentTime+.25>=parseFloat(c.dataset.t))i=j});chips.forEach((c,j)=>c.classList.toggle('on',j===i))});
+    v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()}));
+    v.addEventListener('ended',()=>{seen[b.dataset.v]=true;save();render()});
+    b.querySelector('.vseen').addEventListener('click',()=>{seen[b.dataset.v]=!seen[b.dataset.v];save();render()});
+  });
+  render();
+})();
+</script>
+
+<script>
+/* ---------- Klausurtraining ---------- */
+(function(){
+  const pool=document.getElementById('trPool');if(!pool)return;
+  const TOP={unendlich:'2.1',asymptoten:'2.1',schraeg:'2.1',stelle:'2.2',saetze:'2.2',stetig:'2.2',diff:'2.2',symmetrie:'2.3',monotonie:'2.4'};
+  // Aufgaben aus Buch und Übungsblatt aus den Kapiteln übernehmen
+  Object.keys(TOP).forEach(id=>{const sec=document.getElementById(id);if(!sec)return;
+    sec.querySelectorAll('article.ex').forEach(a=>{const c=a.cloneNode(true);c.dataset.topic=TOP[id];c.dataset.src='buch';
+      const h=c.querySelector('h4');if(h){const t=document.createElement('a');t.href='#'+id;t.className='src-tag';t.textContent='→ Kapitel';h.appendChild(t)}
+      c.querySelectorAll('details').forEach(d=>d.open=false);
+      const b=document.createElement('button');b.type='button';b.className='tr-done';b.setAttribute('aria-pressed','false');b.textContent='Kann ich ✓';c.appendChild(b);
+      pool.appendChild(c)})});
+  const cards=[...pool.querySelectorAll('article.ex')];
+  cards.forEach((c,i)=>c.dataset.k=(c.dataset.src==='claude'?'c':'b')+i+':'+(c.querySelector('h4')||{}).textContent);
+  const KEY='funktionsuntersuchungen-training';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+  let topic='',src='',exam=null;
+  function render(){let shown=0;
+    cards.forEach(c=>{const ok=(!topic||c.dataset.topic===topic)&&(!src||c.dataset.src===src)&&(!exam||exam.includes(c));c.classList.toggle('tr-hide',!ok);if(ok)shown++;
+      const b=c.querySelector('.tr-done'),on=!!done[c.dataset.k];b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Kann ich':'Kann ich ✓'});
+    const n=cards.filter(c=>done[c.dataset.k]).length;
+    document.getElementById('trStat').textContent=`${shown} Aufgaben angezeigt · ${n} von ${cards.length} abgehakt`+(exam?' · Probeklausur aktiv':'');}
+  function seg(id,set){const el=document.getElementById(id);el.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);exam=null;render()}))}
+  seg('trTopic',v=>topic=v);seg('trSrc',v=>src=v);
+  document.getElementById('trExam').addEventListener('click',()=>{const cand=cards.filter(c=>(!topic||c.dataset.topic===topic)&&(!src||c.dataset.src===src));
+    exam=cand.sort(()=>Math.random()-.5).slice(0,6);cards.forEach(c=>c.querySelectorAll('details').forEach(d=>d.open=false));render();pool.scrollIntoView({behavior:'smooth',block:'start'})});
+  document.getElementById('trAll').addEventListener('click',()=>{exam=null;render()});
+  pool.addEventListener('click',e=>{const b=e.target.closest('.tr-done');if(!b)return;const c=b.closest('article');done[c.dataset.k]=!done[c.dataset.k];save();render()});
+  render();
+})();
+</script>
+</body>
+</html>
